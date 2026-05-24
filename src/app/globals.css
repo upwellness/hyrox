@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-thai: var(--font-thai);
+
+  /* ROXENGINE — Design Tokens */
+  --color-rox-bg: #06070A;
+  --color-rox-surface-1: #0F1115;
+  --color-rox-surface-2: #171A22;
+  --color-rox-surface-3: #22262F;
+  --color-rox-border: #2A2F3A;
+
+  --color-rox-text-hi: #F4F5F7;
+  --color-rox-text-mid: #A8AEBC;
+  --color-rox-text-lo: #5B6275;
+
+  --color-rox-primary: #FF5A1F;
+  --color-rox-primary-glow: #FF7A3D;
+  --color-rox-primary-deep: #C9430F;
+
+  --color-rox-perf: #22D3A0;
+  --color-rox-caution: #F5C84A;
+  --color-rox-strain: #E6394A;
+  --color-rox-recovery: #5B8DEF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ROXENGINE — Glassmorphism utilities */
+.rox-glass {
+  background: rgba(15, 17, 21, 0.55);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.rox-glass-strong {
+  background: rgba(23, 26, 34, 0.72);
+  backdrop-filter: blur(32px) saturate(160%);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.rox-glow-primary {
+  box-shadow: 0 0 32px rgba(255, 90, 31, 0.32),
+              0 0 64px rgba(255, 90, 31, 0.12);
+}
+
+.rox-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.rox-bg-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(255, 90, 31, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(91, 141, 239, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34, 211, 160, 0.08), transparent 60%),
+    #06070A;
+}
+
+@keyframes rox-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+}
+
+.rox-pulse {
+  animation: rox-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes rox-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rox-fade-in {
+  animation: rox-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rox-pulse, .rox-fade-in {
+    animation: none;
+  }
+}
