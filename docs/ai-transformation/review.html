@@ -1,0 +1,822 @@
+<title>KingCool AI Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#E9EEF2; --ink:#16212C; --ink-mid:#4B5967; --ink-lo:#7A8794;
+  --line:#D5DDE4; --line-strong:#B9C4CE; --accent:#1B5E9E; --accent-ink:#FFFFFF; --accent-soft:#E3EEF8;
+  --A:#B85F0D; --A-soft:#FBEDDD; --B:#1B5E9E; --B-soft:#E3EEF8; --C:#0B8A44; --C-soft:#DDF3E6; --D:#6A4BB0; --D-soft:#ECE5F8; --H:#5B6672; --H-soft:#E6EAEE;
+  --warn:#9A6B00; --warn-soft:#FFF3D6; --ok:#0B8A44; --edit:#B85F0D; --cut:#B3261E;
+  --shadow:0 1px 2px rgba(22,33,44,.06),0 8px 24px -12px rgba(22,33,44,.18);
+  --font-display:"Bai Jamjuree","Sarabun","Noto Sans Thai",system-ui,sans-serif;
+  --font-body:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1317; --surface:#161D24; --surface-2:#1E272F; --ink:#E4EAF0; --ink-mid:#A3B0BD; --ink-lo:#7C8994;
+    --line:#2A343E; --line-strong:#3B4752; --accent:#78B4EE; --accent-ink:#0E1317; --accent-soft:#1B2C3D;
+    --A:#F0A24C; --A-soft:#3A2712; --B:#78B4EE; --B-soft:#1B2C3D; --C:#4FD483; --C-soft:#12321F; --D:#B39BE8; --D-soft:#2A2140; --H:#9FADBB; --H-soft:#232C34;
+    --warn:#F2C14E; --warn-soft:#3A2E0E; --ok:#4FD483; --edit:#F0A24C; --cut:#F28B82;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1317; --surface:#161D24; --surface-2:#1E272F; --ink:#E4EAF0; --ink-mid:#A3B0BD; --ink-lo:#7C8994;
+  --line:#2A343E; --line-strong:#3B4752; --accent:#78B4EE; --accent-ink:#0E1317; --accent-soft:#1B2C3D;
+  --A:#F0A24C; --A-soft:#3A2712; --B:#78B4EE; --B-soft:#1B2C3D; --C:#4FD483; --C-soft:#12321F; --D:#B39BE8; --D-soft:#2A2140; --H:#9FADBB; --H-soft:#232C34;
+  --warn:#F2C14E; --warn-soft:#3A2E0E; --ok:#4FD483; --edit:#F0A24C; --cut:#F28B82;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:0 96px;padding-inline:16px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.25rem,1.05rem + 1vw,1.6rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0 0 .8em}
+a{color:var(--accent)}
+code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);padding:.08em .38em;border-radius:4px;color:var(--ink)}
+.eyebrow{font-family:var(--font-display);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-lo);font-weight:600}
+/* header */
+.masthead{padding-block:28px 18px;border-bottom:1px solid var(--line)}
+.masthead .meta{color:var(--ink-mid);font-size:.92rem;margin-top:6px}
+.masthead .meta span+span::before{content:"·";margin:0 .5em;color:var(--ink-lo)}
+/* review bar */
+.reviewbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-top:16px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.reviewbar .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reviewbar label{font-size:.82rem;color:var(--ink-mid)}
+.reviewbar input[type=text]{font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);min-width:140px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:999px;padding:4px 10px;font-size:.82rem;font-family:var(--font-display);font-weight:600;background:var(--surface);color:var(--ink-mid);cursor:pointer;user-select:none}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--H)}
+.chip[data-layer=A] .dot{background:var(--A)} .chip[data-layer=B] .dot{background:var(--B)} .chip[data-layer=C] .dot{background:var(--C)} .chip[data-layer=D] .dot{background:var(--D)}
+.chip.on{color:var(--ink);border-color:var(--ink-mid);background:var(--surface-2)}
+.btn{font:inherit;font-family:var(--font-display);font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,.chip:focus-visible,.dec button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stat{font-size:.82rem;color:var(--ink-mid);font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink)}
+/* layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;margin-top:24px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);align-self:start;max-height:calc(100vh - 120px);overflow:auto;font-size:.88rem}
+.toc a{display:block;color:var(--ink-mid);text-decoration:none;padding:4px 8px;border-left:2px solid transparent}
+.toc a:hover{color:var(--ink)} .toc a.cur{color:var(--accent);border-left-color:var(--accent)}
+.toc .sub{padding-left:14px;font-size:.82rem}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}.toc a{border:1px solid var(--line);border-radius:999px;padding:3px 10px}.toc .sub{display:none}}
+main{min-width:0}
+section.sec{padding-block:28px;border-bottom:1px solid var(--line)}
+section.sec>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+section.sec>header .num{font-family:var(--font-mono);color:var(--ink-lo);font-size:.85rem}
+.lead{font-size:1.02rem;color:var(--ink)}
+ul,ol{padding-left:1.3em;margin:.2em 0 .8em} li{margin:.25em 0}
+/* bottom line */
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.bl .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bl .card .k{font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-bottom:4px}
+.bl .card p{font-size:.93rem;color:var(--ink-mid);margin:0}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 4px}
+.layer{border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--surface);border-top:4px solid var(--H)}
+.layer[data-layer=A]{border-top-color:var(--A)} .layer[data-layer=B]{border-top-color:var(--B)} .layer[data-layer=C]{border-top-color:var(--C)} .layer[data-layer=D]{border-top-color:var(--D)}
+.layer .t{font-family:var(--font-display);font-weight:700}
+.layer .d{font-size:.88rem;color:var(--ink-mid)}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:9px 11px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:var(--font-display);font-weight:600;font-size:.8rem;letter-spacing:.04em;color:var(--ink-mid);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.lv{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:.78rem;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--ink-mid);white-space:nowrap}
+.lv.hi{background:var(--accent-soft);color:var(--accent)} .lv.max{background:var(--accent);color:var(--accent-ink)} .lv.no{color:var(--ink-lo)}
+/* module blocks */
+.mod{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mod>.mh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--surface-2)}
+.mod>.mh .mid{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-lo)}
+.mod>.mh .note{flex-basis:100%;font-size:.9rem;color:var(--ink-mid);margin-top:2px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;gap:8px 14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.item:last-of-type{border-bottom:0}
+.item.dim{opacity:.35}
+.item .no{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-lo);padding-top:3px}
+.item .task{font-weight:700;font-family:var(--font-display);font-size:.98rem}
+.item .tags{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:8px;vertical-align:middle}
+.tag{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:.04em;padding:1px 7px;border-radius:5px;background:var(--H-soft);color:var(--H)}
+.tag[data-layer=A]{background:var(--A-soft);color:var(--A)} .tag[data-layer=B]{background:var(--B-soft);color:var(--B)} .tag[data-layer=C]{background:var(--C-soft);color:var(--C)} .tag[data-layer=D]{background:var(--D-soft);color:var(--D)}
+.item .what{font-size:.92rem;margin-top:4px}
+.item .why{font-size:.86rem;color:var(--ink-mid);margin-top:4px}
+.item .why::before{content:"เพราะ ";font-weight:700;color:var(--ink-lo)}
+.item .why.req::before{content:"→ "}
+.item .size{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-lo);margin-left:8px}
+.dec{display:flex;gap:4px;align-self:start;justify-self:end}
+.dec button{font:inherit;font-size:.8rem;font-family:var(--font-display);font-weight:600;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-mid);cursor:pointer}
+.dec button[data-v=ok].on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dec button[data-v=edit].on{background:var(--edit);color:#fff;border-color:var(--edit)}
+.dec button[data-v=cut].on{background:var(--cut);color:#fff;border-color:var(--cut)}
+@media (max-width:640px){.item{grid-template-columns:44px minmax(0,1fr)}.dec{grid-column:2;justify-self:start}}
+/* comment box */
+.cbox{margin-top:16px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px}
+.cbox label{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-mid);font-family:var(--font-display);font-weight:600;margin-bottom:6px}
+.cbox label .saved{font-weight:400;color:var(--ink-lo);font-family:var(--font-body)}
+.cbox textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:.92rem;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+/* diagram */
+.diag{display:grid;gap:10px;margin:12px 0 14px}
+.diag .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.diag .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:.86rem}
+.diag .box b{font-family:var(--font-display);display:block;font-size:.9rem}
+.diag .box.l{border-left:4px solid var(--H)}
+.diag .box.l[data-layer=A]{border-left-color:var(--A)} .diag .box.l[data-layer=B]{border-left-color:var(--B)} .diag .box.l[data-layer=C]{border-left-color:var(--C)} .diag .box.l[data-layer=D]{border-left-color:var(--D)}
+.diag .arrow{text-align:center;color:var(--ink-lo);font-size:.8rem;letter-spacing:.1em}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.93rem}
+.callout.info{border-left-color:var(--accent);background:var(--accent-soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:.78rem;padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--ink-mid);margin:2px 3px 2px 0}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .pane{background:var(--surface);border-radius:14px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.modal .pane header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.modal textarea{flex:1;min-height:320px;margin:12px 16px 16px;font-family:var(--font-mono);font-size:.82rem;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:.88rem;z-index:60;box-shadow:var(--shadow)}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}}
+.footer{padding-block:24px;color:var(--ink-lo);font-size:.84rem}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Solution architecture · ร่างเพื่อรีวิว</div>
+    <h1>สยามมิตรภาพ (KingCool) — AI Transformation 9 ระบบ · 4 ชั้นส่งมอบ</h1>
+    <div class="meta"><span>ฉบับ 16 ก.ย. 2569</span><span>จัดทำโดย ต้น · TONPALEARN</span><span>ที่มา: บรีฟคุณฟ้า 7 ชีต + screenshot 13 รูป</span></div>
+  </header>
+
+  <div class="reviewbar" role="region" aria-label="แถบรีวิว">
+    <div class="grp">
+      <label for="reviewer">ผู้รีวิว</label>
+      <input type="text" id="reviewer" placeholder="ชื่อ (เช่น คุณฟ้า)" autocomplete="off">
+    </div>
+    <div class="grp" aria-label="กรองตามชั้น">
+      <label>แสดงเฉพาะชั้น</label>
+      <button class="chip" data-layer="A" id="f-A" type="button"><span class="dot"></span>A · Agent</button>
+      <button class="chip" data-layer="B" id="f-B" type="button"><span class="dot"></span>B · DB</button>
+      <button class="chip" data-layer="C" id="f-C" type="button"><span class="dot"></span>C · LINE</button>
+      <button class="chip" data-layer="D" id="f-D" type="button"><span class="dot"></span>D · MCP</button>
+    </div>
+    <div class="grp" style="margin-left:auto">
+      <span class="stat" id="stat">ตัดสินแล้ว <b>0</b>/0 · คอมเมนต์ <b>0</b></span>
+      <button class="btn primary" id="btn-export" type="button">Export .md</button>
+      <button class="btn" id="btn-clear" type="button">ล้าง</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="สารบัญ"></nav>
+    <main id="main">
+
+      <section class="sec" id="s0" data-title="Bottom line">
+        <header><span class="num">00</span><h2>Bottom line</h2></header>
+        <div class="bl">
+          <div class="card"><div class="k">ต้นตอเดียว</div><p>คุณฟ้าเขียนเองในชีตจัดซื้อว่า "ไม่มีแกนหลักสำหรับรับข้อมูล" งานอยู่ในไฟล์ / แชท / อีเมลที่คนละคนถือ AI ตรวจได้แค่รอบนี้ แต่กันซ้ำข้ามเดือน ข้ามฝ่ายไม่ได้</p></div>
+          <div class="card"><div class="k">คำตอบ</div><p>ฐานข้อมูลกลาง 1 ตัว (Supabase / Postgres) และ 4 ชั้นส่งมอบบนนั้น — Agent skill · DB + backend · LINE bot · MCP/API ตัวเดียว</p></div>
+          <div class="card"><div class="k">FlowAccount ไม่ทำซ้ำ</div><p>ยังเป็นระบบเอกสารและบัญชี (PO / ใบเสนอราคา / ใบกำกับ / GL) DB ของเราเก็บ "สถานะ + เงินที่จ่ายจริง + คิว" แล้วคุยกับ FlowAccount ผ่าน API</p></div>
+          <div class="card"><div class="k">ลำดับทำ</div><p>จัดซื้อ + จ่ายเงิน (เงินรั่วชัดที่สุด) → คิวส่งของ (งานรายวัน คนเยอะสุด) → HR / ตัวแทน / รถ → แชท Facebook (ติด API ภายนอก ทำท้ายสุด)</p></div>
+          <div class="card"><div class="k">ข้อ 1 ของคุณฟ้าตอบได้ทันที</div><p>ทำงานได้ทุกที่ ไม่ผูกคอมเครื่องเดียว สั่งจากมือถือ แจ้งเตือนมือถือ — Phase 0: ไฟล์ขึ้น Drive + Claude Project ต่อ connector + LINE</p></div>
+        </div>
+        <div class="layers">
+          <div class="layer" data-layer="A"><div class="t">A · Agent skill บนไฟล์เดิม</div><div class="d">เริ่มสัปดาห์แรก ไม่ต้องรอระบบ ทำกับ Excel / Sheet / PDF / อีเมล / FlowAccount ที่มีอยู่</div></div>
+          <div class="layer" data-layer="B"><div class="t">B · DB + backend</div><div class="d">เฉพาะงานที่มี "สถานะ" และ "เงิน": จัดซื้อ จ่ายเงิน คิว ค่าคอม — ล็อกกันซ้ำด้วย constraint</div></div>
+          <div class="layer" data-layer="C"><div class="t">C · LINE bot</div><div class="d">หน้าจอมือถือ แจ้งเตือน ขออนุมัติ ในกลุ่ม LINE ที่ทีมอยู่แล้ว</div></div>
+          <div class="layer" data-layer="D"><div class="t">D · MCP / API</div><div class="d">kingcool-ops ตัวเดียว ให้ Claude / ChatGPT / Gemini / n8n เรียกข้อมูลและสั่งงานชุดเดียวกัน</div></div>
+        </div>
+        <div class="cbox" data-c="s0"></div>
+      </section>
+
+      <section class="sec" id="s1" data-title="ยืนยันจากไฟล์ vs ต้องยืนยัน">
+        <header><span class="num">01</span><h2>สิ่งที่ยืนยันจากไฟล์ vs สิ่งที่ยังต้องยืนยัน</h2></header>
+        <h3>1.1 ยืนยันแล้วจากไฟล์ (เซลล์ + รูป 13 รูป)</h3>
+        <div class="tw"><table>
+          <thead><tr><th>หัวข้อ</th><th>ข้อเท็จจริง</th><th>ที่มา</th></tr></thead>
+          <tbody>
+            <tr><td>ตัวตนลูกค้า</td><td>บริษัท สยามมิตรภาพ จำกัด (สระบุรี) แบรนด์ <b>KingCool</b> ตู้แช่แข็ง / แช่เย็น / ตู้โชว์เชิงพาณิชย์ นำเข้าจากจีน (Guangzhou / Zhejiang / The Solution)</td><td>รูป PO, Proforma Invoice, StockPlan</td></tr>
+            <tr><td>ความต้องการข้อ 1</td><td>ทำงานได้ทุกที่ ไม่ผูกคอมเครื่องเดียว สั่งผ่านมือถือ แจ้งเตือนมือถือ — ตอนนี้ AI ทำงานได้เครื่องเดียว</td><td>ชีต "สิ่งที่ต้องการ"</td></tr>
+            <tr><td>Payroll</td><td>HR outsource ส่งตาราง ~26 คน 5 แผนก 18 คอลัมน์รายได้/หัก มีแถวเทียบเดือนก่อน ตัดรอบวันที่ 26 · ไม่มีแผนก HR/บัญชีในบริษัท มีแค่คุณฟ้า + สำนักงานบัญชี</td><td>ชีต HR + รูปตาราง</td></tr>
+            <tr><td>ข้อมูลที่คุณฟ้าต้องตาม</td><td>วันทำงานพม่า (รายวัน) · วันทำงาน/OT ขนส่ง · วันหยุด · ใบบันทึกวันทำงานคลัง (ส่งเป็นรูป) · สลับวันหยุด · เงินเพิ่ม/หัก · คอนเฟิร์มเงินเบิก/เงินกู้ · ค่าคอมฝ่ายขาย</td><td>รูป 2 รูปในชีต HR</td></tr>
+            <tr><td>StockPlan ที่ AI ทำอยู่แล้ว</td><td>~204 รายการ (แดง 80 / เขียว 21 / อื่น 103) คอลัมน์สถานะเป็น <b>free text</b> ผสม PO no. / ค้างรับ / กำลังเดินทาง / ETA</td><td>รูปในชีตจัดซื้อ</td></tr>
+            <tr><td>PO ใน FlowAccount</td><td>ราคา <b>0.00 CNY</b> — ราคาจริงอยู่ใน Proforma Invoice ของ supplier</td><td>รูป PO</td></tr>
+            <tr><td>Proforma Invoice</td><td>5 รายการ 59 ตู้ 1×40HQ ¥120,971 + freight ¥5,600 + insurance ¥133 = ¥126,704 · T/T 100% หลังโหลด · มีแก้ราคาด้วยปากกา</td><td>รูป PI</td></tr>
+            <tr><td>บิลชิปปิ้ง</td><td>ภาษี + D/O + ตรวจปล่อย/รถ = 52,000 บาท ต่อ 1×20' · คุณฟ้าใช้เกณฑ์คร่าว VAT 7% + อากร 5% + ค่าดำเนินการ ~28,000/ตู้คอนเทนเนอร์</td><td>รูปบิล + เซลล์ J70</td></tr>
+            <tr><td>ปัญหาจ่ายเงิน (คำคุณฟ้า)</td><td>ยอดไม่ถูกแต่โอน · ไม่มีต้นทุนในรายการแต่โอน · มัดจำแล้วแต่จ่าย 100% · ไม่มีบันทึกว่าจ่าย freight หรือยัง</td><td>ชีตจัดซื้อ แถว 84–88</td></tr>
+            <tr><td>ค่าคอมตัวแทน</td><td>3 ราย · ตาราง 13 รายการ/เดือน BL# → INV# → RE# → วันรับชำระ → ทุน → ค่าคอม · หัก ณ ที่จ่าย 3% · จ่ายเมื่อได้เงินแล้วเท่านั้น</td><td>ชีตบัญชี + รูปตาราง</td></tr>
+            <tr><td>คิวส่งของ</td><td>ฝ่ายขายโพสต์ในกลุ่ม LINE "คิวส่งของ" ด้วย template กึ่งโครงสร้าง: Salesorder / ลงคิว / ช่องทาง / จังหวัด / ยอด / นัดรับ / ลูกค้า / เบอร์ / ตู้ 1..2.. / ยอดเก็บ / วิธีชำระ / หมายเหตุ / ลิงก์แผนที่</td><td>รูป 3 รูป</td></tr>
+            <tr><td>กระบวนการคิว</td><td>คีย์ใบเสนอราคาใน FlowAccount → cut-off 14:00 → แบ่งภาค เหนือ/อีสาน/กลาง/ใต้ → 1 ชุด/1 คัน → ใบส่งของ → โทรยืนยัน → พิกัดให้ขนส่ง → ส่ง/เก็บเงิน → ใบกำกับ · ไกลรอเต็มคัน ใกล้ออกได้ · ฝ่ายจัดคิวจดสมุดซ้ำ</td><td>ชีตคิวส่งของ</td></tr>
+            <tr><td>แอดมิน 2 กลุ่ม</td><td>ออฟฟิศใช้คอม · WFH ใช้มือถือ พิมพ์คิวลำบาก · อยากออกใบเสนอราคา/ใบเสร็จจากมือถือ</td><td>เซลล์ I9–I10</td></tr>
+            <tr><td>ตารางคิวจริง</td><td>16/9/2026 โซนเหนือ 9 รายการ (เชียงใหม่ ลำปาง ลำพูน พิษณุโลก พิจิตร น่าน) · มีเครื่องมือ "จัดเส้นทาง" อยู่แล้ว (round trip 1,192 กม.)</td><td>รูป 2 รูป</td></tr>
+            <tr><td>อื่น ๆ</td><td>รถ 11 คัน · Shopee หัก 20% · ช่องทาง LINE / FB / Shopee / หน้าร้าน · แชทเน้น Messenger</td><td>ชีตบัญชี, การตลาด, แอดมิน</td></tr>
+          </tbody></table></div>
+        <h3>1.2 อยู่ในสรุปบทสนทนา แต่ไม่มีในไฟล์ — ต้องยืนยันก่อนผูกดีไซน์กับมัน</h3>
+        <ul>
+          <li>HR outsource "ประมวลผลจากการสแกนหน้า"</li>
+          <li>ความจุรถ "7–8 ตู้/เที่ยว" — ต้องรู้ความจุจริงต่อคัน และขนาดตู้ต่อรุ่น (ตู้ยาว 1.2–2.5 ม. ต่างกันมาก)</li>
+          <li>เคส "ขาย 3 ประตูสีดำ แต่คีย์เป็นสีขาว"</li>
+          <li>ใช้รถกี่คันในการส่งของ (11 คันรวมรถอะไรบ้าง)</li>
+        </ul>
+        <div class="cbox" data-c="s1"></div>
+      </section>
+
+
+      <section class="sec" id="sR" data-title="สิ่งที่คุณฟ้าระบุ">
+        <header><span class="num">R</span><h2>ฟีเจอร์ตามที่คุณฟ้าระบุ — ทีละส่วนงาน</h2></header>
+        <p class="lead">ถอดจากบรีฟ 7 ชีต + รูป ใช้คำของคุณฟ้าเป็นหลัก · ★ = คุณฟ้าเน้นว่าสำคัญ · คอลัมน์ขวา = โซลูชันที่รองรับ (โมดูล · ชั้น · เฟส) · กด <b>ตรง</b> / <b>ไม่ตรง</b> เพื่อยืนยันว่าเก็บความต้องการถูกต้อง</p>
+        <div id="reqs"></div>
+        <div class="cbox" data-c="sR"></div>
+      </section>
+
+      <section class="sec" id="s2" data-title="กติกาแบ่งชั้น">
+        <header><span class="num">02</span><h2>กติกาแบ่งชั้น — ใช้ตัดสินทุกงาน</h2></header>
+        <div class="tw"><table>
+          <thead><tr><th>ชั้น</th><th>ใช้เมื่อ</th><th>ไม่ใช้เมื่อ</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag" data-layer="A">A</span> Agent skill บนไฟล์เดิม</td><td>อินพุตมีอยู่แล้วเป็นไฟล์/รายงาน · ผลลัพธ์คือรายงานตรวจ / ร่าง / วิเคราะห์ · ทำเป็นรอบ · คนกดอนุมัติ</td><td>ต้องจำสถานะข้ามรอบ หรือหลายคนเขียนพร้อมกัน</td></tr>
+            <tr><td><span class="tag" data-layer="B">B</span> DB + backend</td><td>มีสถานะเปลี่ยนตามเวลา (PO → ผลิต → ปล่อย → เดินทาง → รับ) · ต้องล็อกกันซ้ำด้วย unique constraint · หลายฝ่ายเขียน · เปิดจากมือถือทุกที่</td><td>ข้อมูลมี source of truth ในระบบอื่นอยู่แล้ว (FlowAccount)</td></tr>
+            <tr><td><span class="tag" data-layer="C">C</span> LINE bot</td><td>คนทำงานอยู่ในกลุ่ม LINE อยู่แล้ว · กรอกจากมือถือ · แจ้งเตือน/ขออนุมัติทันที</td><td>งานรอบใหญ่บนคอม (จัดคิวรถ ตรวจ payroll) → ใช้เว็บ</td></tr>
+            <tr><td><span class="tag" data-layer="D">D</span> MCP / API</td><td>ข้อมูล/การตรวจใน B ที่อยากถาม-สั่งจากแชท AI · ให้ n8n/Make เรียก · ให้ agent รันตรวจอัตโนมัติ</td><td>— ทุกอย่างใน B ควรมี D ครอบ</td></tr>
+          </tbody></table></div>
+        <div class="callout info"><b>Rule of thumb:</b> ทำ A ก่อนเสมอ (ถูก เร็ว พิสูจน์กฎกับของจริง) → ยกขึ้น B เฉพาะเมื่อ "ความซ้ำ / สถานะ" คือจุดที่พังจริง ซึ่งจากไฟล์คือ จัดซื้อ · จ่ายเงิน · คิวส่งของ · ค่าคอมตัวแทน</div>
+        <div class="cbox" data-c="s2"></div>
+      </section>
+
+      <section class="sec" id="s3" data-title="ภาพรวมสถาปัตยกรรม">
+        <header><span class="num">03</span><h2>ภาพรวมสถาปัตยกรรม</h2></header>
+        <div class="diag">
+          <div class="row">
+            <div class="box"><b>คน</b>คุณฟ้า · แอดมิน (ออฟฟิศ/WFH) · ฝ่ายขาย · จัดคิว · คนขับ · สนง.บัญชี · HR outsource · ตัวแทน 3 ราย · Supplier</div>
+          </div>
+          <div class="arrow">▼ &nbsp; ▼ &nbsp; ▼</div>
+          <div class="row">
+            <div class="box l" data-layer="C"><b>C · LINE</b>กลุ่ม + OA + LIFF ฟอร์ม · Flex card ขออนุมัติ · แจ้งเตือน 08:00 / 14:00</div>
+            <div class="box l" data-layer="B"><b>เว็บ mobile</b>queue board · PO board · หน้าอนุมัติจ่าย (React + Tailwind บน Vercel)</div>
+            <div class="box l" data-layer="D"><b>Claude Project "KingCool Ops"</b>ใช้จากมือถือ/คอมไหนก็ได้ · ต่อ kingcool-ops + FlowAccount + Drive + Gmail</div>
+          </div>
+          <div class="arrow">▼</div>
+          <div class="row">
+            <div class="box l" data-layer="B"><b>B · Supabase</b>Postgres + Auth/RLS + Storage + Edge Functions (LINE webhook, sync) + pg_cron</div>
+            <div class="box l" data-layer="D"><b>D · kingcool-ops MCP / REST</b>Streamable HTTP บน Vercel · OAuth ผ่าน Supabase Auth · write = confirm + audit</div>
+            <div class="box l" data-layer="A"><b>A · Skills</b>payroll-check · bank-recon · ap-check · price-audit · dealer-commission-check · expense-trend · costing-pricing · fleet-anomaly · content-calendar-30d · competitor-scan · chat-audit</div>
+          </div>
+          <div class="arrow">▼ sync เลขเอกสาร / อ่านไฟล์ / อ่านอีเมล</div>
+          <div class="row">
+            <div class="box"><b>FlowAccount</b>PO · QT · INV · RE · GL (source of truth เอกสาร/บัญชี)</div>
+            <div class="box"><b>Google Drive / Sheets</b>ไฟล์ HR · สต๊อกตั้งต้น · กรมธรรม์</div>
+            <div class="box"><b>Gmail</b>PI / Invoice / อีเมล supplier</div>
+            <div class="box"><b>Facebook Graph API</b>Messenger (Phase 4)</div>
+          </div>
+        </div>
+        <h3>เหตุผลเลือก stack — ทั้งหมดคือของที่ต้นรันอยู่แล้ว</h3>
+        <ul>
+          <li><b>Supabase</b> — Postgres + RLS + Storage + Edge Functions + cron ในที่เดียว · มี Supabase MCP ต่ออยู่ สร้าง schema / deploy จาก Claude Code ได้เลย</li>
+          <li><b>Vercel</b> — host เว็บ mobile และ MCP server</li>
+          <li><b>LINE Messaging API + LIFF</b> — มี skill line-push แล้ว · webhook รับบน Edge Function</li>
+          <li><b>FlowAccount</b> — มี FlowAccount MCP (sales / expense / accounting / overview / product) ใช้ทดลองกฎการตรวจได้ทันที · ระบบจริงให้ kingcool-ops เรียก FlowAccount API ด้วย credential ของบริษัทลูกค้าโดยตรง เพื่อให้ ChatGPT / Gemini ใช้ได้ด้วย</li>
+          <li><b>Claude API</b> — ค่าเริ่มต้น <code>claude-sonnet-5</code> สำหรับตรวจเอกสาร/สรุป · <code>claude-haiku-4-5-20251001</code> สำหรับ parse ข้อความในกลุ่มปริมาณมาก</li>
+          <li><b>ต้นแบบที่มีอยู่แล้ว</b> — UP_Wellness_Ops MCP ของต้น เป็น pattern เดียวกับ kingcool-ops ยกโครงมาใช้ได้</li>
+        </ul>
+        <div class="cbox" data-c="s3"></div>
+      </section>
+
+      <section class="sec" id="s4" data-title="รายระบบ 9 โมดูล">
+        <header><span class="num">04</span><h2>รายระบบ — งานแต่ละชิ้นอยู่ชั้นไหน เพราะอะไร</h2></header>
+        <p class="lead">ขนาดงาน (ประมาณการ ต้นตั้งราคาเอง): <span class="pill">S = 1–3 วัน</span><span class="pill">M = 4–8 วัน</span><span class="pill">L = 9–15 วัน</span> · กดตัดสินรายข้อ: <b>เห็นด้วย / แก้ / ตัด</b> แล้ว export ท้ายหน้า</p>
+        <div id="modules"></div>
+        <h3 style="margin-top:26px">สรุปเมทริกซ์ 9 ระบบ × 4 ชั้น</h3>
+        <div class="tw"><table id="matrix">
+          <thead><tr><th>ระบบ</th><th class="c">A · Agent</th><th class="c">B · DB</th><th class="c">C · LINE</th><th class="c">D · MCP</th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="cbox" data-c="s4"></div>
+      </section>
+
+      <section class="sec" id="s5" data-title="โมเดลข้อมูลกลาง">
+        <header><span class="num">05</span><h2>โมเดลข้อมูลกลาง (Supabase / Postgres)</h2></header>
+        <p>ตารางหลักและ "ตัวล็อก" ที่แก้ปัญหาซ้ำ — ทุกตารางมี created_by / created_at / updated_at และ RLS ตามบทบาท</p>
+        <div class="two">
+          <div>
+            <h3>Master</h3>
+            <ul>
+              <li><code>products</code> — sku · ชื่อ · model · สี · ขนาด ก×ล×ส · supplier · min/max · lead_time · <b>replacement_of</b> · list_price · landed_cost</li>
+              <li><code>suppliers</code> — สกุลเงิน · deposit_pct · freight รวม/แยก · เงื่อนไขชำระ · อีเมล</li>
+              <li><code>employees</code> — แผนก · ตำแหน่ง · วันเริ่ม/จบ · ประกันสังคม · ประเภทจ่าย · ฐาน/เรทรายวัน · fixed_allowances (jsonb) · เลขบัญชี — <b>RLS เข้ม</b></li>
+              <li><code>customers</code> · <code>dealers</code> (wht 3%) · <code>vehicles</code> (ความจุ) · <code>line_users</code></li>
+            </ul>
+            <h3>จัดซื้อ & สต๊อก (M2)</h3>
+            <ul>
+              <li><code>purchase_orders</code> — po_no (FlowAccount) · <b>status</b> · สกุลเงิน · fx_rate · ตู้คอนเทนเนอร์ · etd/eta</li>
+              <li><code>po_lines</code> — qty_ordered / produced / released / received · unit_price · pi_no</li>
+              <li><code>shipments</code> — bl_no · เรือ · etd/eta · arrived · cleared · ชิปปิ้ง</li>
+              <li><code>stock_levels</code> + view <code>v_stock_position</code> = on_hand + pipeline − reserved เทียบ min</li>
+            </ul>
+            <h3>จ่ายเงิน (M3)</h3>
+            <ul>
+              <li><code>supplier_invoices</code> — kind (goods · freight · insurance · shipping_advance · duty) · <b>UNIQUE (supplier, invoice_no, kind)</b></li>
+              <li><code>payment_requests</code> — check_result (jsonb) · status · ผู้อนุมัติ</li>
+              <li><code>payments</code> — kind (deposit · balance · full) · <b>trigger: Σ payments ต่อ PO ≤ มูลค่า PO</b> · ห้ามลบ ใช้ voided_at</li>
+              <li><code>product_cost_history</code> — landed cost ต่อ PO</li>
+            </ul>
+          </div>
+          <div>
+            <h3>รายรับ & ตัวแทน (M4)</h3>
+            <ul>
+              <li><code>bank_transactions</code> — แถว statement · matched_doc</li>
+              <li><code>dealer_claims</code> — <b>bl_no UNIQUE</b> · inv/re · ทุน · ค่าคอม · status · paid_at</li>
+            </ul>
+            <h3>คิวส่งของ (M7)</h3>
+            <ul>
+              <li><code>orders</code> — ช่องทาง · ลูกค้า · จังหวัด/อำเภอ · zone/subzone · ยอด/ยอดเก็บ · วิธีชำระ · นัดส่ง · พิกัด · <b>status</b> (queued → planned → dispatched → delivered → invoiced) · flowaccount_qt_no</li>
+              <li><code>order_items</code> — sku · qty (รุ่น/สีจาก master เท่านั้น)</li>
+              <li><code>delivery_runs</code> — วันที่ · รถ · คนขับ · zone · planned_km</li>
+              <li><code>run_stops</code> — ลำดับ · eta · delivered_at · collected_amount · หลักฐาน</li>
+            </ul>
+            <h3>รถ (M5) · HR (M1) · แชท (M9)</h3>
+            <ul>
+              <li><code>vehicle_docs</code> (kind · expires_at · ไฟล์) · <code>maintenance_logs</code> (เลขไมล์ · รายการ · ค่าใช้จ่าย · อู่)</li>
+              <li><code>payroll_periods</code> · <code>payroll_inputs</code> (วันทำงาน · OT · ลา · เงินเพิ่ม/หัก jsonb) · <code>payroll_checks</code></li>
+              <li><code>conversations</code> · <code>messages</code> (partition รายเดือน) · <code>faq</code> · <code>admin_daily_stats</code></li>
+            </ul>
+            <h3>ระบบ</h3>
+            <ul><li><code>audit_log</code> — ทุก write ผ่าน MCP / LINE / เว็บ · <code>notifications</code></li></ul>
+          </div>
+        </div>
+        <div class="cbox" data-c="s5"></div>
+      </section>
+
+      <section class="sec" id="s6" data-title="LINE bot สเปก">
+        <header><span class="num">06</span><h2>LINE bot — สเปก</h2></header>
+        <p>1 LINE Official Account ของบริษัท (Messaging API) · เปิด "allow bot to join group chats" · ผูก LINE user ↔ พนักงาน/ตัวแทนก่อนใช้ · <b>ห้ามส่งข้อมูลเงินเดือนเข้ากลุ่ม</b> (DM เท่านั้น)</p>
+        <div class="tw"><table>
+          <thead><tr><th>กลุ่ม / ผู้ใช้</th><th>ทริกเกอร์</th><th>bot ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td>กลุ่ม <b>คิวส่งของ</b></td><td>ข้อความ template "Salesorder / ลงคิว" หรือ LIFF ลงคิว</td><td>สร้าง orders → การ์ดยืนยัน (เลขคิว รุ่น/สี/จำนวน จังหวัด ยอดเก็บ) + ปุ่มแก้ · รุ่นไม่ตรง master → ถามกลับ</td></tr>
+            <tr><td>กลุ่มคิวส่งของ</td><td>14:00 ทุกวัน</td><td>สรุปคิววันนี้แยกภาค + ลิงก์ queue board</td></tr>
+            <tr><td>กลุ่ม <b>ขนส่ง</b></td><td>ยืนยันแผนใน board</td><td>manifest ต่อคัน: ลำดับจุดส่ง ชื่อ เบอร์ พิกัด ยอดเก็บ หมายเหตุ · ปุ่ม "ส่งแล้ว / เก็บเงินแล้ว"</td></tr>
+            <tr><td>กลุ่ม <b>บัญชี-จ่ายเงิน</b></td><td>LIFF ขอโอนเงิน</td><td>รันตรวจ → Flex card ผลตรวจ 6 ข้อ → ปุ่มอนุมัติ/ไม่อนุมัติ (เฉพาะคุณฟ้า) → บันทึก</td></tr>
+            <tr><td>กลุ่ม <b>HR</b></td><td>วันที่ 20 / 24 / 26</td><td>ส่งฟอร์มวันทำงาน-OT-วันหยุด · เตือนคนที่ยังไม่ส่ง · 26 รวมไฟล์ให้ HR</td></tr>
+            <tr><td><b>1:1 ตัวแทน</b></td><td>LIFF วางบิล (BL)</td><td>ตรวจซ้ำทันที · แจ้งสถานะ รับเรื่อง / รอเงินเข้า / จ่ายแล้ว</td></tr>
+            <tr><td><b>1:1 คุณฟ้า</b></td><td>08:00 ทุกวัน</td><td>Daily brief: สต๊อก ≤ min พร้อม pipeline · ETA ใน 3 วัน · เอกสารรถหมดอายุใน 30 วัน · คำขอโอนค้าง · คิวพรุ่งนี้</td></tr>
+            <tr><td>ทุกที่</td><td>พิมพ์ถาม "สต๊อก KX-360R" · "PO …" · "คิววันนี้" · "ค้าง supplier"</td><td>ตอบผ่าน tool เดียวกับ MCP (ชั้น D)</td></tr>
+            <tr><td>1:1 แอดมินใหม่</td><td>"ถามพี่คิง …"</td><td>FAQ bot จาก KB (Phase 4)</td></tr>
+          </tbody></table></div>
+        <p><b>LIFF ฟอร์ม:</b> <span class="pill">F1 ลงคิว</span><span class="pill">F2 ขอโอนเงิน</span><span class="pill">F3 รับของเข้าคลัง</span><span class="pill">F4 วันทำงานรายเดือน</span><span class="pill">F5 แจ้งพนักงานเข้า/ออก</span><span class="pill">F6 ตัวแทนวางบิล</span><span class="pill">F7 บันทึกซ่อมรถ</span> · คนขับใช้ปุ่ม postback ไม่ต้องกรอกฟอร์ม</p>
+        <p><b>เทคนิค:</b> webhook → Supabase Edge Function · parse ด้วย Claude structured output · Flex Message · postback · pg_cron · ทุก action ลง audit_log</p>
+        <div class="cbox" data-c="s6"></div>
+      </section>
+
+      <section class="sec" id="s7" data-title="MCP / API สเปก">
+        <header><span class="num">07</span><h2>MCP / API — สเปก kingcool-ops</h2></header>
+        <ul>
+          <li><b>1 server</b> · Streamable HTTP · host บน Vercel · auth = OAuth 2.1 ผ่าน Supabase Auth (Claude.ai / ChatGPT / Gemini ต่อเป็น connector) + bearer token สำหรับ n8n/Make · ฟังก์ชันเดียวกันเปิดเป็น REST <code>/api/v1/...</code> ให้ LINE bot ใช้</li>
+          <li><b>RLS ตามบทบาท:</b> คุณฟ้า = ทุกอย่าง · สนง.บัญชี = AP/AR · แอดมิน = คิว/ลูกค้า · ตัวแทน = ของตัวเอง · HR = พนักงาน</li>
+          <li><b>Write tool ทุกตัว</b> ต้องส่ง <code>confirm: true</code> และลง audit_log · การส่งอีเมล / โอนเงินจริง <b>คนกดเสมอ</b></li>
+          <li>ใช้ร่วมกับ MCP ที่มีอยู่ (FlowAccount · Drive/Sheets · Gmail) ใน Claude Project "KingCool Ops" → คุณฟ้าใช้จากมือถือ = ตอบความต้องการข้อ 1</li>
+        </ul>
+        <div class="tw"><table>
+          <thead><tr><th>กลุ่ม</th><th>Read</th><th>Check</th><th>Write (confirm + audit)</th></tr></thead>
+          <tbody>
+            <tr><td>stock / po</td><td><code>stock.status</code> <code>stock.reorder_candidates</code> <code>stock.replacement</code> <code>po.get</code> <code>po.list_open</code> <code>shipment.list_incoming</code></td><td><code>po.validate_draft</code></td><td><code>po.create_draft</code> (→ FlowAccount) <code>po.update_status</code> <code>po.draft_supplier_email</code> <code>stock.receive</code></td></tr>
+            <tr><td>ap</td><td><code>ap.po_balance</code> <code>ap.list_unpaid</code> <code>ap.list_payments</code></td><td><code>ap.check_payment_request</code> <code>ap.estimate_import_tax</code></td><td><code>ap.create_request</code> <code>ap.decide_request</code> <code>ap.record_payment</code></td></tr>
+            <tr><td>ar / dealer</td><td><code>ar.outstanding</code> <code>dealer.claims</code></td><td><code>ar.reconcile_statement</code> <code>ar.price_audit</code> <code>dealer.check_claim</code></td><td><code>dealer.mark_paid</code></td></tr>
+            <tr><td>queue</td><td><code>queue.list</code> <code>queue.run_manifest</code> <code>queue.order</code></td><td><code>queue.validate_order</code> <code>queue.plan_runs</code></td><td><code>queue.create_order</code> <code>queue.confirm_runs</code> <code>queue.update_stop</code> <code>docs.create_quotation</code> (→ FlowAccount)</td></tr>
+            <tr><td>fleet</td><td><code>fleet.due</code> <code>fleet.history</code></td><td><code>fleet.anomaly</code></td><td><code>fleet.add_maintenance</code> <code>fleet.add_doc</code></td></tr>
+            <tr><td>hr</td><td><code>hr.payroll_status</code> <code>hr.employee</code></td><td><code>hr.check_payroll_file</code> <code>hr.check_bank_file</code></td><td><code>hr.submit_inputs</code> <code>hr.employee_change</code></td></tr>
+            <tr><td>analytics</td><td><code>analytics.expense_trend</code> <code>analytics.best_sellers</code> <code>product.margin</code></td><td>–</td><td>–</td></tr>
+            <tr><td>chat / faq</td><td><code>chat.daily_stats</code> <code>faq.search</code></td><td><code>chat.audit</code></td><td><code>faq.upsert</code> <code>customer.tag</code></td></tr>
+          </tbody></table></div>
+        <div class="cbox" data-c="s7"></div>
+      </section>
+
+      <section class="sec" id="s8" data-title="Roadmap 5 เฟส">
+        <header><span class="num">08</span><h2>Roadmap — 5 เฟส พร้อม Definition of Done</h2></header>
+        <div class="callout"><b>กติกาจบงาน:</b> ทุกเฟสมี DoD ที่วัดจากการใช้งานจริงของคุณฟ้า/ทีม ไม่ใช่ "สร้างเสร็จ" · รีวิว 30 นาที/สัปดาห์กับคุณฟ้า · อัปเดต PROGRESS.md ทุกสัปดาห์ · ไม่เริ่มเฟสถัดไปจนเฟสก่อนผ่าน DoD</div>
+        <div class="tw"><table>
+          <thead><tr><th>เฟส</th><th>ช่วง (ประมาณ)</th><th>ส่งมอบ</th><th>DoD</th></tr></thead>
+          <tbody>
+            <tr><td><b>P0 Foundation + Quick wins</b></td><td>สัปดาห์ 1–2</td><td>ไฟล์ทำงานขึ้น Drive/Sheets ที่แชร์ · Claude Project "KingCool Ops" ต่อ Drive + Gmail + FlowAccount · Master data 3 ชีต (Product · Supplier Terms · Employee) · skills: payroll-check · bank-recon · ap-check · expense-trend · content-calendar-30d · ขอ credential ทั้ง 3 (FlowAccount API · LINE OA · Meta App) สัปดาห์แรก</td><td>คุณฟ้าปิดรอบเงินเดือน 26 ก.ย. และรอบจ่าย supplier 1 รอบด้วยสกิล <b>จากมือถือ/คอมเครื่องอื่น</b> · content calendar ต.ค. ถึงมือแอดมิน</td></tr>
+            <tr><td><b>P1 จัดซื้อ + จ่ายเงิน</b> (B + C + D v1)</td><td>สัปดาห์ 3–6</td><td>schema M2/M3 + นำเข้า PO/PI ย้อนหลัง 3 เดือน · PO board · flow ขอ-ตรวจ-อนุมัติโอนใน LINE · stock/ETA alert 08:00 · MCP v1 (stock · po · ap) · StockPlan สร้างจาก DB</td><td>ทุก PO หลัง go-live มีสถานะใน DB · <b>0 รายการโอนซ้ำ/โอนโดยไม่มีต้นทุน ใน 1 รอบเดือน</b> · คุณฟ้าอนุมัติโอนจากมือถือ ≥ 90%</td></tr>
+            <tr><td><b>P2 คิวส่งของ</b></td><td>สัปดาห์ 7–10</td><td>schema M7 · LIFF ลงคิว + parser · สรุป 14:00 · queue board + plan_runs · manifest → กลุ่มขนส่ง · สร้างเอกสาร FlowAccount จาก board</td><td>ฝ่ายจัดคิว <b>เลิกจดสมุด</b> (วัดจริง 2 สัปดาห์) · คิวผิดรุ่น/สี = 0 · แอดมิน WFH ลงคิว + ออกใบเสนอราคาจากมือถือ</td></tr>
+            <tr><td><b>P3 HR inputs + ตัวแทน + รถ</b></td><td>สัปดาห์ 11–14</td><td>payroll_inputs LIFF + reminder · employees · dealer_claims + LINE ตัวแทน · vehicles/docs/logs + reminder + fleet-anomaly</td><td>รอบ 26 คุณฟ้า <b>ไม่ต้องทักตามใคร</b> · ค่าคอมเดือนนั้นตรวจผ่านระบบ · แจ้งเตือนรถทำงานจริง 1 รอบ</td></tr>
+            <tr><td><b>P4 แชท + CRM + MCP v2</b></td><td>สัปดาห์ 15+</td><td>Messenger webhook (หลัง App Review) · chat-audit · FAQ bot · tags/follow-up · MCP write tools ครบ · ต่อ ChatGPT/Gemini</td><td>รายงานแชทรายวันอัตโนมัติ 5 วันติด · FAQ bot ตอบคำถามใน KB ได้ ≥ 80% (sample 50 ข้อ)</td></tr>
+          </tbody></table></div>
+        <p><b>การแบ่งงาน (ลด solo):</b> ต้น = สถาปัตย์ + skill + MCP · Claude Code = schema / edge function / เว็บ · คุณฟ้า = master data + credential + ตัดสิน DoD · สนง.บัญชี = คีย์คำขอโอน/บันทึกซ่อม · พนักงานออก PO = เจ้าของสถานะ PO</p>
+        <div class="cbox" data-c="s8"></div>
+      </section>
+
+      <section class="sec" id="s9" data-title="จุดบอด + 5 บทบาท">
+        <header><span class="num">09</span><h2>จุดบอด (Lucifer pass) และมุมมอง 5 บทบาท</h2></header>
+        <h3>9.1 จุดบอดที่ต้องปิดก่อนเริ่ม</h3>
+        <ol>
+          <li><b>ระบบไม่ได้แก้ "คนไม่อัปเดตสถานะ"</b> — ผูกสถานะกับเหตุการณ์ที่เกิดอยู่แล้ว: PO ออกจาก FlowAccount (sync) · PI มาทางอีเมล (agent อ่าน) · จ่ายเงินต้องผ่าน approval · ของเข้าคลังต้องกดรับถึงจะขายในคิวได้ → "ไม่อัปเดต = งานเดินต่อไม่ได้"</li>
+          <li><b>parser ข้อความกลุ่มเปราะ</b> — เป็น fallback เท่านั้น LIFF เป็นทางหลัก รุ่น/สีต้องเลือกจาก master</li>
+          <li><b>ของที่ต้องขอจากภายนอกใช้เวลา</b> — FlowAccount API · LINE OA (allow bot join) · Meta App Review (เป็นสัปดาห์) → ขอทั้งหมดในสัปดาห์แรก</li>
+          <li><b>PDPA</b> — เงินเดือน/เบอร์ลูกค้าอยู่ใน DB → RLS · bot ไม่โพสต์เงินเดือนในกลุ่ม · ไม่ commit ไฟล์บรีฟลง repo</li>
+          <li><b>ภาษีนำเข้า</b> — "อากร 5%" เป็นเกณฑ์คร่าวของคุณฟ้า · ตู้แช่พิกัด 84.18 อาจใช้ FTA จีน-อาเซียน → ยืนยันกับชิปปิ้งก่อนใส่เป็นกฎ</li>
+          <li><b>ความจุรถ</b> — "7–8 ตู้" ไม่พอสำหรับ plan_runs ต้องมีขนาดตู้ใน Product Master และความจุต่อคัน</li>
+          <li><b>ต้นทำคนเดียว 9 ระบบ = ไม่จบ</b> — สัญญาเป็นเฟส จ่ายตาม DoD · P4 อาจไม่คุ้มถ้าแชท/วันน้อย → ขอตัวเลขก่อน</li>
+          <li><b>คุณฟ้าเป็น single point of failure</b> — ออกแบบให้บัญชี/แอดมินทำงานได้โดยคุณฟ้า "อนุมัติ" ไม่ใช่ "ทำเอง"</li>
+        </ol>
+        <h3>9.2 มุมมอง 5 บทบาท</h3>
+        <div class="tw"><table>
+          <thead><tr><th>บทบาท</th><th>เห็นอะไร</th><th>ต้องทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td>CEO (ROI)</td><td>เงินรั่วจริงอยู่ที่ M3 (จ่ายซ้ำ/เกิน) M4 (คอมซ้ำ) M2 (สั่งซ้ำ) — วัดเป็นบาทได้จากประวัติ</td><td>ขอตัวเลขความเสียหายปีที่แล้วเพื่อตั้ง ROI ต่อเฟส</td></tr>
+            <tr><td>CTO</td><td>stack เดียวกับที่ต้นรัน UP Wellness → ความเสี่ยงต่ำ · 1 DB 1 MCP 1 LINE OA · RLS ตั้งแต่วันแรก</td><td>ไม่ทำ payroll engine · ไม่ทำ accounting ซ้ำ FlowAccount</td></tr>
+            <tr><td>ผู้ตรวจสอบ</td><td>แยกหน้าที่ ขอโอน ≠ อนุมัติ ≠ บันทึก · ห้ามลบ payments ใช้ void · audit log ทุก write</td><td>สนง.บัญชีขอโอน คุณฟ้าอนุมัติ ระบบบันทึก</td></tr>
+            <tr><td>ฝ่ายปฏิบัติ</td><td>ไม่ต้องเปลี่ยนที่ทำงาน (ยังอยู่ในกลุ่ม LINE เดิม) · ฟอร์มสั้นกว่าพิมพ์ · คนขับกดปุ่มเดียว</td><td>ทดสอบ LIFF กับแอดมิน WFH ก่อน go-live</td></tr>
+            <tr><td>ที่ปรึกษา (ต้น)</td><td>รับ "ทั้ง 9 ระบบ" ก้อนเดียว = ไม่จบ · Quick win ใน P0 สร้างความเชื่อใจก่อนขาย P1</td><td>เสนอราคาแยกเฟส · P0 เป็นเฟสพิสูจน์</td></tr>
+          </tbody></table></div>
+        <div class="cbox" data-c="s9"></div>
+      </section>
+
+      <section class="sec" id="s10" data-title="คำถามก่อนเริ่ม">
+        <header><span class="num">10</span><h2>คำถามที่ต้องได้คำตอบก่อนเริ่ม (ส่งคุณฟ้า)</h2></header>
+        <ol>
+          <li>FlowAccount แพ็กเกจไหน เปิด API ได้ไหม (ต้องขอ key/OAuth ของบริษัท)</li>
+          <li>LINE Official Account ของบริษัทมีไหม แพ็กเกจอะไร (โควตา push/เดือน)</li>
+          <li>ธนาคาร: ไฟล์โอนเงินเดือน format ไหน · statement export เป็น CSV ได้ไหม</li>
+          <li>HR outsource ส่งไฟล์ format เดิมทุกเดือนไหม (18 คอลัมน์คงที่?)</li>
+          <li>รถ 11 คัน ใช้ส่งของกี่คัน · ความจุต่อคัน · "เต็มคัน" นับยังไง</li>
+          <li>รุ่นสินค้าทั้งหมดกี่รุ่น (~204 รายการ) มีรหัสสี/ขนาดเป็นทางการไหม</li>
+          <li>อากรนำเข้าจริงของตู้แช่ (พิกัด 84.18) + ใช้ FTA ไหม — ถามชิปปิ้ง</li>
+          <li>Facebook: จำนวนแชท/วัน · ใครเป็น admin เพจ · ยอมให้สร้าง Meta App ไหม</li>
+          <li>Price list + เพดานส่วนลดต่อรุ่น/ต่อคนขาย มีเอกสารไหม</li>
+          <li>ตัวแทน 3 ราย: ราคาส่ง/โปรต่อราย เป็นเอกสารไหม · จ่ายคอมรอบไหน</li>
+          <li>ใครเป็น "เจ้าของสถานะ PO" — ให้ใช้ LINE หรือเว็บ</li>
+          <li>ยอดความเสียหายปีที่แล้วจาก จ่ายซ้ำ / สั่งซ้ำ / คีย์ผิด (ประมาณการได้) — ใช้ตั้ง ROI</li>
+        </ol>
+        <div class="cbox" data-c="s10"></div>
+      </section>
+
+      <section class="sec" id="sA" data-title="ภาคผนวก A · skill">
+        <header><span class="num">A</span><h2>ภาคผนวก A · แคตตาล็อก skill (ชั้น A)</h2></header>
+        <div class="tw"><table>
+          <thead><tr><th>skill</th><th>อินพุต</th><th>กฎ/ตรรกะหลัก</th><th>เอาต์พุต</th><th>รอบ</th></tr></thead>
+          <tbody>
+            <tr><td><code>payroll-check</code></td><td>ไฟล์ HR เดือนนี้ + เดือนก่อน · Employee Master · ไฟล์ธนาคาร</td><td>fixed columns เท่าเดิม · เข้า/ออกตรงประกาศ · วัน × เรท = ค่าจ้าง · OT ผิดปกติ · ธนาคาร = ตารางทุกบาท</td><td>รายงาน HTML ผ่าน/ต้องดู + แถวอ้างอิง</td><td>เดือนละครั้ง (26)</td></tr>
+            <tr><td><code>bank-recon</code></td><td>statement CSV/PDF · FlowAccount receipts/outstanding</td><td>match ยอด + วันที่ ±2 วัน · unmatched 2 ฝั่ง · เงินเข้าไม่มีเอกสาร</td><td>ตาราง unmatched + สรุป</td><td>รายสัปดาห์</td></tr>
+            <tr><td><code>ap-check</code></td><td>PO · PI/Invoice · บิลชิปปิ้ง · ทะเบียนจ่าย · Master Cost</td><td>qty = PO · ราคา = Master Cost ± tolerance · มัดจำเคยจ่าย? · freight/ชิปปิ้งซ้ำ? · ภาษีประมาณ vs บิล · ของเข้าครบ?</td><td>ผลตรวจ 6 ข้อ ✅/⚠️ + ยอดที่ควรโอน</td><td>ทุกคำขอโอน</td></tr>
+            <tr><td><code>price-audit</code></td><td>ใบกำกับ · Price list · เพดานส่วนลด</td><td>ส่วนลด % ต่อบิล/คนขาย · เกินเพดาน · ต่ำกว่าทุน</td><td>รายการผิดปกติ</td><td>รายสัปดาห์</td></tr>
+            <tr><td><code>dealer-commission-check</code></td><td>ตารางบัญชี · FlowAccount BL/INV/RE · ทะเบียน BL จ่ายแล้ว · Master Cost</td><td>ทุนตรง · RE รับชำระแล้ว · BL ไม่ซ้ำข้ามเดือน · หัก ณ ที่จ่าย 3%</td><td>ตารางค่าคอมยืนยัน + รายการติดปัญหา</td><td>รายเดือน</td></tr>
+            <tr><td><code>expense-trend</code></td><td>FlowAccount P&L / expenses</td><td>เทียบเดือนก่อน · หมวดโตเกินเกณฑ์ · top movers</td><td>dashboard HTML + สรุป 5 บรรทัด</td><td>รายเดือน</td></tr>
+            <tr><td><code>costing-pricing</code></td><td>Master Cost · ค่าธรรมเนียมช่องทาง · ยอดขาย</td><td>landed cost → margin ต่อช่องทาง → ราคาขั้นต่ำ · รุ่นขายดี</td><td>ตารางราคาต่อช่องทาง + ข้อเสนอโปร</td><td>รายเดือน</td></tr>
+            <tr><td><code>fleet-anomaly</code></td><td>maintenance logs · เลขไมล์</td><td>รายการซ้ำช่วงสั้น · ราคาเกินค่ากลาง · cost/km รายคัน · ครบระยะ</td><td>รายงานรายคัน + แผนพัฒนา</td><td>รายเดือน</td></tr>
+            <tr><td><code>content-calendar-30d</code></td><td>ปฏิทินวันสำคัญ · เทรนด์ · สินค้า/โปร</td><td>1 วัน 1 โพสต์ · ผสมประเภท · แคปชัน + # · ห้ามเคลมนอกสเปก</td><td>ตาราง 30 วัน + ไฟล์ลง Drive</td><td>รายเดือน</td></tr>
+            <tr><td><code>competitor-scan</code></td><td>รายชื่อคู่แข่ง</td><td>ราคา/โปร/แคมเปญเทียบเรา</td><td>สรุป + โอกาส</td><td>รายเดือน</td></tr>
+            <tr><td><code>chat-audit</code></td><td>export แชท / DB · Product KB · SOP</td><td>rubric ครบ-ถูก-สุภาพ-ปิดการขาย · spam score · FAQ candidates</td><td>คะแนนต่อแอดมิน + FAQ ใหม่</td><td>รายวัน/รายสัปดาห์</td></tr>
+          </tbody></table></div>
+        <div class="cbox" data-c="sA"></div>
+      </section>
+
+      <section class="sec" id="sB" data-title="ภาคผนวก B · สถานะ PO">
+        <header><span class="num">B</span><h2>ภาคผนวก B · สถานะ PO และเจ้าของ</h2></header>
+        <div class="tw"><table>
+          <thead><tr><th>สถานะ</th><th>เกิดจาก</th><th>เจ้าของ</th></tr></thead>
+          <tbody>
+            <tr><td><code>draft</code></td><td>agent เสนอจาก reorder</td><td>คุณฟ้า (ยืนยัน)</td></tr>
+            <tr><td><code>issued</code></td><td>สร้าง PO ใน FlowAccount + ส่งอีเมล</td><td>พนักงานออก PO</td></tr>
+            <tr><td><code>deposit_paid</code></td><td>อนุมัติโอนมัดจำ</td><td>ระบบ (จาก payments)</td></tr>
+            <tr><td><code>in_production</code></td><td>supplier ตอบรับ</td><td>พนักงานออก PO</td></tr>
+            <tr><td><code>ready</code></td><td>supplier แจ้งผลิตเสร็จ (อีเมล)</td><td>agent อ่านอีเมล → คนยืนยัน</td></tr>
+            <tr><td><code>released</code></td><td>สั่งปล่อย (อีเมล)</td><td>คุณฟ้า</td></tr>
+            <tr><td><code>balance_paid</code></td><td>อนุมัติโอนยอดคงเหลือ</td><td>ระบบ</td></tr>
+            <tr><td><code>in_transit</code></td><td>ได้ BL/ETD</td><td>agent / พนักงาน</td></tr>
+            <tr><td><code>arrived_port</code></td><td>ชิปปิ้งแจ้ง</td><td>สนง.บัญชี (จากบิลชิปปิ้ง)</td></tr>
+            <tr><td><code>cleared</code></td><td>จ่ายภาษี/ค่าชิปปิ้ง</td><td>ระบบ</td></tr>
+            <tr><td><code>received</code></td><td>คลังกดรับ</td><td>คลัง</td></tr>
+            <tr><td><code>closed</code></td><td>received = ordered และจ่ายครบ</td><td>ระบบ</td></tr>
+          </tbody></table></div>
+        <div class="cbox" data-c="sB"></div>
+      </section>
+
+      <div class="footer">คอมเมนต์และการตัดสินรายข้อบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้เท่านั้น — กด <b>Export .md</b> แล้วส่งไฟล์กลับให้ต้น · เอกสารฉบับเต็ม: <code>docs/ai-transformation/SOLUTION-ARCHITECTURE.md</code></div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var LAYER_NAME={A:'A · Agent skill บนไฟล์เดิม',B:'B · DB + backend',C:'C · LINE bot',D:'D · MCP / API',H:'คน'};
+var MODULES=[
+ {id:'M1',title:'HR & Payroll',note:'ขอบเขตที่ตัดออก: ไม่ทำ payroll engine — การคำนวณยังอยู่ที่ HR outsource เราทำ "รวบรวมอินพุต + ตรวจ" ตามที่คุณฟ้าเน้น',matrix:['สูง','กลาง','สูง','กลาง'],items:[
+  {id:'1.1',task:'ตรวจไฟล์ HR เทียบเดือนก่อน + fixed cost (ฐานเงินเดือน ค่าตำแหน่ง ค่าโทรศัพท์ ค่าทักษะ)',layers:['A'],size:'S',what:'skill payroll-check: ไฟล์ HR เดือนนี้ + เดือนก่อน + แท็บ Employee Master → รายงานส่วนต่าง: คอลัมน์ fixed ที่เปลี่ยน · คนเข้า/ออกไม่ตรงประกาศ · วัน × เรท ≠ ค่าจ้าง · OT ผิดปกติ · ยอดรวมเทียบเดือนก่อน',why:'มีไฟล์แล้ว ทำเดือนละครั้ง กฎชัด ไม่ต้องรอ DB'},
+  {id:'1.2',task:'ตรวจไฟล์โอนธนาคาร vs ตาราง HR ก่อน upload',layers:['A'],size:'S',what:'อยู่ในสกิลเดียวกัน: match ชื่อ / เลขบัญชี / ยอดสุทธิ แจ้งส่วนต่างทุกบาท · คนไม่ตรง 2 ฝั่ง',why:'ต้องขอ format ไฟล์ธนาคารก่อน'},
+  {id:'1.3',task:'ตามข้อมูลรายเดือนจาก 4–5 คน (วันทำงานพม่า / OT ขนส่ง / วันหยุด / เงินเพิ่ม-หัก / เงินเบิก)',layers:['C','B'],size:'M',what:'วันที่ 20–25 bot ส่ง LIFF ฟอร์มให้หัวหน้าแต่ละฝ่าย (รับรูปใบบันทึกได้) → payroll_inputs → วันที่ 26 bot รวมเป็นไฟล์ให้ HR + แจ้งคุณฟ้าว่าใครยังไม่ส่ง',why:'นี่คืองาน "ตาม" ที่กินเวลาคุณฟ้า และคนกรอกอยู่บนมือถือ'},
+  {id:'1.4',task:'แจ้งพนักงานเข้า-ออก (วันเริ่ม/จบ ประกันสังคม วันหยุด เงินเดือน ตำแหน่ง แอด LINE HR)',layers:['B','C'],size:'S',what:'ตาราง employees + LIFF "แจ้งพนักงานเข้า/ออก" → bot ส่งสรุปให้ HR + อัปเดต Employee Master ที่ 1.1 ใช้',why:'ข้อมูลเดียวกันถูกใช้ตรวจเดือนถัดไปทันที'},
+  {id:'1.5',task:'ถามจากแชทได้',layers:['D'],size:'S',what:'hr.payroll_status(month) · hr.employee(code) · hr.check_payroll_file(url)',why:'"เดือนนี้ใครยังไม่ส่งวันทำงาน" ตอบได้จากมือถือ'}
+ ]},
+ {id:'M2',title:'จัดซื้อต่างประเทศ & สต๊อก',note:'ซื้อในประเทศไม่มีสถานะซ้อน (สั่ง → ของมา → วางบิล → จ่าย) ใช้ชั้น A อย่างเดียว ตรวจยอด/จำนวนด้วย ap-check',matrix:['สูง','สูงมาก','สูง','สูง'],items:[
+  {id:'2.1',task:'หาสินค้า ≤ Min',layers:['A'],size:'S',what:'ทำอยู่แล้ว (StockPlan) — คงไว้ แต่ย้ายกติกา Min / Max / lead time / รุ่นทดแทน เข้า Product Master',why:'จะได้ไม่ต้องบอก AI ซ้ำทุกรอบ'},
+  {id:'2.2',task:'ต่ำกว่า Min แต่ "สั่งแล้ว / ผลิตเสร็จ / กำลังมา / มีรุ่นทดแทน"',layers:['B'],size:'L',what:'หัวใจของโมดูล: purchase_orders + po_lines (qty สั่ง / ผลิตเสร็จ / ปล่อย / รับแล้ว) + shipments (ETD / ETA) + products.replacement_of → จุดสั่งซื้อ = on_hand + pipeline − reserved เทียบ Min · ห้ามเป็น free text อีก',why:'คอลัมน์สถานะใน StockPlan ที่เป็นข้อความอิสระคือสาเหตุที่ 4 ฝ่ายไม่ตรงกัน'},
+  {id:'2.3',task:'ออก PO → แจ้งพนักงาน → อีเมล supplier → บันทึกราคา → สั่งปล่อย → ตามของ',layers:['A','B','D'],size:'M',what:'agent ร่างรายการสั่งซื้อจาก 2.2 → สร้าง PO ใน FlowAccount ผ่าน API (เอกสารเดิม เลขเดิม) → เก็บ po_no ใน DB → ร่างอีเมลใน Gmail ให้คุณฟ้ากดส่ง → เมื่อ PI มาถึงอีเมล agent ดึงราคา/จำนวนเข้า po_lines → สถานะขยับเอง',why:'PO ใน FlowAccount ราคา 0.00 ราคาจริงอยู่ใน PI — ระบบต้องอ่าน PI ไม่ใช่ให้คนคีย์ซ้ำ · การส่งอีเมลจริงคนกดเสมอ'},
+  {id:'2.4',task:'ติดตาม supplier / ETA',layers:['C'],size:'S',what:'cron อ่าน shipments.eta → ping คุณฟ้า/กลุ่ม 3 วันก่อนกำหนด + ร่างอีเมลทวงให้กดส่ง',why:'งาน follow-up ที่ลืมง่าย'},
+  {id:'2.5',task:'4 ฝ่าย (AI / คุณฟ้า / พนักงาน / supplier) ไม่เชื่อมกัน',layers:['B','C'],size:'(รวมใน 2.2)',what:'ทุกฝ่ายอ่าน-เขียนที่เดียว: พนักงานออก PO อัปเดตผ่านเว็บ/LINE · supplier ไม่ต้องเข้าระบบ (อีเมล → agent อ่านเข้า) · AI อ่านจาก DB · คุณฟ้าดูจากมือถือ · กำหนดเจ้าของต่อสถานะ (ภาคผนวก B)',why:'เป็นปัญหา process เท่า ๆ กับ tech — ระบบต้องทำให้ "ไม่อัปเดต = งานเดินต่อไม่ได้"'},
+  {id:'2.6',task:'ถาม/สั่งจากแชท',layers:['D'],size:'M',what:'stock.status · stock.reorder_candidates · stock.replacement · po.get / list_open / update_status · po.draft_supplier_email',why:'คุณฟ้าถามจาก Claude บนมือถือได้ว่า "KX-360R สั่งแล้วหรือยัง ถึงเมื่อไหร่"'}
+ ]},
+ {id:'M3',title:'จ่ายเงิน & เจ้าหนี้ (AP)',note:'',matrix:['สูง','สูงมาก','สูง','สูง'],items:[
+  {id:'3.1',task:'ก่อนโอน: จำนวน / ราคา / เคยจ่าย / มัดจำ / freight / ชิปปิ้งซ้ำ',layers:['B'],size:'L',what:'supplier_invoices (ประเภท goods · freight · insurance · shipping_advance · duty) + payments (deposit · balance · full) + UNIQUE (supplier, invoice_no, ประเภท) + trigger: ยอดจ่ายรวมต่อ PO ห้ามเกินมูลค่า PO · ราคาต้องมีใน Master Cost ถึงจะสร้างคำขอโอนได้',why:'ปัญหาทั้ง 4 ข้อของคุณฟ้าเป็นปัญหา "ไม่มีบัญชีแยกประเภทที่ล็อก" ไม่ใช่ AI ตรวจไม่เก่ง'},
+  {id:'3.2',task:'ตรวจเอกสาร PI / Invoice / บิลชิปปิ้ง',layers:['A'],size:'M',what:'skill ap-check: อ่าน PDF/รูป → เทียบ PO (qty, ราคา vs Master Cost, สกุลเงิน) → ประมาณภาษีนำเข้า (CIF × อากร → VAT 7% บนฐาน CIF + อากร · ค่าดำเนินการ ~28,000/ตู้คอนเทนเนอร์ตามเกณฑ์คุณฟ้า) → ผลตรวจ 6 ข้อ · เริ่มก่อน DB ได้ ใช้แท็บ "ทะเบียนจ่ายเงิน" ใน Sheet ชั่วคราว',why:'มีเอกสารตัวอย่างครบ เขียนกฎได้ทันที · เกณฑ์อากร 5% ต้องยืนยันพิกัดจริงกับชิปปิ้งก่อนใส่เป็นกฎ'},
+  {id:'3.3',task:'อนุมัติโอนจากมือถือ',layers:['C'],size:'M',what:'สนง.บัญชีส่งคำขอโอน (LIFF: เลือก PO/invoice + แนบบิล) → ระบบรัน 3.1 + 3.2 → Flex card ถึงคุณฟ้า ✅/⚠️ พร้อมเหตุผล → ปุ่มอนุมัติ / ไม่อนุมัติ → บันทึก payments + สลิป',why:'แยกหน้าที่ คนขอ ≠ คนอนุมัติ ≠ คนบันทึก · คุณฟ้าอนุมัติจากที่ไหนก็ได้'},
+  {id:'3.4',task:'ของเข้าครบตามที่จ่ายไหม',layers:['B','C'],size:'S',what:'คลังกดรับของ (LIFF/เว็บ) → po_lines.qty_received → bot แจ้งส่วนต่างต่อ PO',why:'ปิดลูปข้อ 6 ของคุณฟ้า "จ่ายแล้วของเข้าครบไหม"'},
+  {id:'3.5',task:'ถามจากแชท',layers:['D'],size:'M',what:'ap.check_payment_request(invoice_no, amount, kind) → {ok, issues[]} · ap.record_payment · ap.list_unpaid · ap.po_balance',why:'ให้ Claude / ChatGPT ตรวจก่อนโอนได้เหมือนกันทุกช่องทาง'}
+ ]},
+ {id:'M4',title:'รายรับ ตรวจราคาขาย & ค่าคอมตัวแทน (AR)',note:'',matrix:['สูง','กลาง','กลาง','กลาง'],items:[
+  {id:'4.1',task:'ได้เงินครบ / เงินเข้าบัญชีครบ',layers:['A'],size:'S–M',what:'skill bank-recon: statement (CSV/PDF) × FlowAccount receipts + outstanding invoices → รายการที่ไม่ match ทั้งสองฝั่ง',why:'FlowAccount มีข้อมูลครบ ไม่ต้อง DB'},
+  {id:'4.2',task:'เปิดบิลต่ำกว่าราคาขาย',layers:['A'],size:'S',what:'skill price-audit: ใบกำกับ × Price list → ส่วนลด % ต่อบิล / ต่อคนขาย · เกินเพดานแจ้ง',why:'ต้องมี Price list + เพดานส่วนลดต่อรุ่นเป็นเอกสารก่อน'},
+  {id:'4.3',task:'ค่าคอมตัวแทน 3 ราย',layers:['A','B'],size:'M',what:'skill dealer-commission-check อ่านตารางบัญชี × FlowAccount (BL / INV / RE) → ตรวจ (ก) ทุน = Master Cost (ข) RE รับชำระแล้ว (ค) BL เคยจ่ายคอมแล้วหรือยัง → ข้อ (ค) ต้องมีทะเบียน BL ข้ามเดือน → เริ่มด้วยแท็บ Sheet ย้ายเข้า dealer_claims UNIQUE(bl_no) ใน P3',why:'credit term ทำให้เบิกซ้ำข้ามเดือน — ต้องล็อกด้วยเลข BL ไม่ใช่ความจำ'},
+  {id:'4.4',task:'ตัวแทนวางบิล / ถามยอดผ่าน LINE',layers:['C'],size:'S (หลัง B)',what:'ตัวแทนส่ง BL ผ่าน LIFF → bot ตอบทันที "BL นี้เคยเบิกแล้ว dd/mm" หรือ "รับเรื่องแล้ว รอเงินเข้า"',why:'ตัดงานตรวจซ้ำของคุณฟ้าที่ต้นทาง'},
+  {id:'4.5',task:'ถามจากแชท',layers:['D'],size:'S',what:'ar.reconcile(statement_url) · ar.price_audit(period) · dealer.check_claim(bl_no) · dealer.compute_commission(dealer, month)',why:''}
+ ]},
+ {id:'M5',title:'รถ 11 คัน & ซ่อมบำรุง',note:'',matrix:['กลาง','กลาง','สูง','ต่ำ'],items:[
+  {id:'5.1',task:'ทะเบียนรถ + วันหมดอายุ ประกัน / ภาษี / พรบ. + เก็บกรมธรรม์',layers:['B'],size:'S',what:'vehicles · vehicle_docs + Supabase Storage (หรือโฟลเดอร์ Drive)',why:'11 คันข้อมูลน้อย แต่ต้องมี scheduler แจ้งเตือน — อยู่ใน DB เดียวกันคุ้มกว่าแยก Sheet'},
+  {id:'5.2',task:'แจ้งเตือนล่วงหน้า + ครบระยะซ่อม',layers:['C'],size:'S',what:'cron 08:00 → LINE คุณฟ้า/ธุรการ ที่ 30 / 14 / 7 วันก่อนหมดอายุ · ครบ 10,000 กม. จากเลขไมล์ล่าสุด',why:''},
+  {id:'5.3',task:'ประวัติซ่อมรายคัน + ความสมเหตุสมผล',layers:['A','B'],size:'M',what:'บันทึกซ่อมเข้า maintenance_logs (LIFF หรือ agent อ่านจากสรุปบัญชี) → skill fleet-anomaly: รายการซ้ำช่วงสั้น (น้ำมันเครื่อง < 5,000 กม. / < 3 เดือน) · ราคาสูงกว่าค่ากลาง · cost/km รายคัน → รายงาน + แผนพัฒนา',why:'ตรงคำขอ "ตรวจเสมือนธุรการฝ่ายขนส่ง"'},
+  {id:'5.4',task:'ถามจากแชท',layers:['D'],size:'S',what:'fleet.due(days) · fleet.history(plate) · fleet.add_maintenance(...)',why:''}
+ ]},
+ {id:'M6',title:'ค่าใช้จ่าย ต้นทุนสินค้า & ราคาขาย',note:'',matrix:['สูง','กลาง','ต่ำ','กลาง'],items:[
+  {id:'6.1',task:'เปรียบเทียบค่าใช้จ่ายรายเดือน',layers:['A'],size:'S',what:'ผ่าน FlowAccount API (P&L, expenses, categories) → dashboard HTML รายเดือน + หมวดที่โตผิดปกติ',why:'FlowAccount คือ GL อยู่แล้ว ไม่ต้อง DB'},
+  {id:'6.2',task:'ต้นทุนสินค้า (landed cost)',layers:['A','B'],size:'M',what:'landed cost ต่อรุ่น = ราคา PI × อัตราแลกเปลี่ยน + freight/insurance ปันส่วน + อากร + ค่าดำเนินการ/ตู้ ปันส่วน → products.landed_cost อัปเดตอัตโนมัติเมื่อ PO ปิด → นี่คือ Master Cost ที่ M3 / M4 ใช้ตรวจ',why:'ต้นทุนคำนวณจากของจริง (M2/M3) ไม่ใช่คีย์มือ'},
+  {id:'6.3',task:'รุ่นขายดีจากยอดขายจริง',layers:['A'],size:'S',what:'จากใบกำกับ / sales journal ใน FlowAccount รายเดือน',why:''},
+  {id:'6.4',task:'ราคาขายต่อช่องทาง (Shopee หัก 20%) + โปรโมชัน',layers:['A'],size:'S',what:'skill costing-pricing: margin ตามช่องทาง · ราคาขั้นต่ำต่อ margin เป้าหมาย · จำลองโปร',why:''},
+  {id:'6.5',task:'รายงานสรุป + margin alert',layers:['C'],size:'S',what:'push รายเดือนถึงคุณฟ้า',why:''},
+  {id:'6.6',task:'ถามจากแชท',layers:['D'],size:'S',what:'analytics.expense_trend(months) · product.margin(model, channel) · analytics.best_sellers(month)',why:''}
+ ]},
+ {id:'M7',title:'คิวส่งของ & โลจิสติกส์',note:'ตอบคำถามในชีต "ควรทำระบบคิวแยกไม่ยุ่งกับ FlowAccount ดีไหม" → ใช่ แยก: FlowAccount ยังออกเอกสาร แต่ "คิว" อยู่ใน DB ของเรา และระบบสร้างเอกสารใน FlowAccount ให้แอดมินผ่าน API (ลดคีย์ซ้ำ = ลดคีย์ผิด)',matrix:['สูง','สูงมาก','สูงมาก','สูง'],items:[
+  {id:'7.1',task:'รับออเดอร์จากฝ่ายขาย (มือถือ)',layers:['C','B'],size:'M',what:'(ก) LIFF "ลงคิว" ทางหลัก: ช่องทาง · จังหวัด/อำเภอ · ลูกค้า · เบอร์ · รายการตู้ [รุ่น + สี + จำนวน เลือกจาก Product Master] · ยอด/ยอดเก็บ · วิธีชำระ · นัดส่ง · พิกัด · หมายเหตุ → orders + bot โพสต์สรุปเข้ากลุ่มเหมือนเดิม (ข) parser สำรอง: bot อ่าน template เดิมในกลุ่ม → การ์ดยืนยัน + ปุ่มแก้ · รุ่นต้อง match master ไม่งั้นถามกลับ',why:'template ในกลุ่มมีโครง 80% แล้ว · รุ่น/สีเลือกจาก master คือวิธีเดียวที่ปิดเคส "ดำ → ขาว"'},
+  {id:'7.2',task:'คิวรายวัน cut-off 14:00',layers:['B','C'],size:'S',what:'14:00 bot สรุป "คิววันนี้ N รายการ แยกภาค / โซนย่อย" + ลิงก์ queue board',why:''},
+  {id:'7.3',task:'จัดรถ (1 ชุด / 1 คัน · ไกลรอเต็ม · ใกล้ออกได้)',layers:['B','A'],size:'L',what:'queue board (mobile): ลากออเดอร์เข้า delivery_runs เห็นความจุ (จำนวน/ขนาดตู้) ระยะทาง ยอดเก็บเงินต่อคัน · agent เสนอแผน plan_runs ตาม sub-zone + ความจุ + กติกาไกล/ใกล้ → คนกดยืนยัน · ต่อเครื่องมือ "จัดเส้นทาง" ที่มีอยู่เข้ามา',why:'คุณฟ้าบอกเองว่า "ความยากคืองานส่วนนี้" · จัดคิวเป็นงานบนคอม ไม่ใช่ในแชท'},
+  {id:'7.4',task:'ออกเอกสาร (ใบเสนอราคา / ใบส่งของ / ใบกำกับ) จากมือถือ',layers:['D','A'],size:'M',what:'ปุ่มใน board / LIFF → สร้างเอกสารใน FlowAccount ผ่าน API + ส่งลิงก์เอกสารให้ลูกค้า',why:'แอดมิน WFH ออกใบเสนอราคาจากมือถือได้ (คำขอ I10)'},
+  {id:'7.5',task:'ส่งข้อมูลให้ขนส่ง + สถานะส่ง/เก็บเงิน',layers:['C'],size:'M',what:'bot โพสต์ manifest ต่อคัน (ลำดับจุดส่ง ชื่อ เบอร์ พิกัด ยอดเก็บ หมายเหตุ) เข้ากลุ่มขนส่ง · คนขับกดปุ่ม "ส่งแล้ว / เก็บเงินแล้ว" → DB → แอดมินเปิดใบเสร็จ',why:'ปิดลูปขั้น 7–8 ของกระบวนการ'},
+  {id:'7.6',task:'โทรยืนยันลูกค้า',layers:['H'],size:'–',what:'bot เตรียมลิสต์ + เบอร์ให้ · ไม่ automate',why:'ความสัมพันธ์ลูกค้า'},
+  {id:'7.7',task:'ถาม/สั่งจากแชท',layers:['D'],size:'M',what:'queue.list(date, zone) · queue.create_order · queue.plan_runs(date) · queue.manifest(run_id) · queue.update_status',why:''}
+ ]},
+ {id:'M8',title:'การตลาด & คอนเทนต์',note:'B / C / D ไม่จำเป็น — push ตารางประจำสัปดาห์เข้า LINE ก็พอ',matrix:['สูงมาก (Quick win)','ไม่จำเป็น','ไม่จำเป็น','ไม่จำเป็น'],items:[
+  {id:'8.1',task:'แผน 30 วัน (เทรนด์ / วันสำคัญ / คำคม / สินค้า) + แคปชัน + #',layers:['A'],size:'S',what:'skill content-calendar-30d → ตารางเรียงวัน: หัวข้อ · ประเภทสื่อ · แคปชัน · แฮชแท็ก · เวลาโพสต์ → Google Drive โฟลเดอร์ตามวัน',why:'Quick win แท้ ๆ ไม่ต้องรอระบบ'},
+  {id:'8.2',task:'วิเคราะห์คู่แข่ง (การตลาด ราคา โปร)',layers:['A'],size:'S',what:'skill competitor-scan รายเดือน (web search + หน้าร้านออนไลน์คู่แข่ง)',why:''},
+  {id:'8.3',task:'Script คลิป / ภาพ / บทความ',layers:['A'],size:'S',what:'ในสกิลเดียวกัน + prompt ภาพตาม CI ของ KingCool',why:'กฎ: ห้ามเคลมสเปกที่ไม่มีในเอกสารสินค้า'},
+  {id:'8.4',task:'โพสต์อัตโนมัติ',layers:['A'],size:'S',what:'เริ่มจาก "ตารางให้แอดมินโพสต์" ตามที่ลูกค้าเผื่อไว้ · auto-post ผ่าน Graph API หลังได้สิทธิ์เพจ (ต้นมี skill fb-auto-post)',why:''}
+ ]},
+ {id:'M9',title:'แชท Messenger & CRM',note:'',matrix:['สูง','สูง','สูง','กลาง'],items:[
+  {id:'9.1',task:'จำนวนแชท/วัน · ต่อแอดมิน · แชทผี',layers:['B','A'],size:'M–L',what:'Messenger webhook → conversations / messages → สรุปรายวัน + spam score',why:'ต้องมี Meta App + สิทธิ์ pages_messaging + App Review → ความเสี่ยงภายนอกสูงสุด ทำท้าย · ระหว่างรอใช้ export จาก Meta Business Suite + skill chat-audit'},
+  {id:'9.2',task:'คุณภาพการตอบ vs Product KB / SOP',layers:['A'],size:'M',what:'skill chat-audit (rubric: ครบ · ถูก · สุภาพ · ปิดการขาย)',why:'ต้องมี Product KB และ SOP เป็นเอกสารก่อน — ยังไม่มี = งานลูกค้าเตรียม'},
+  {id:'9.3',task:'FAQ → AI ถามตอบภายในสำหรับแอดมินใหม่',layers:['A','C','D'],size:'M',what:'agent สกัด FAQ จาก log → faq → LINE bot "ถามพี่คิง" (RAG บน KB) → faq.search',why:'ใช้ KB เดียวกับ 9.2'},
+  {id:'9.4',task:'ติดตามลูกค้า / แท็ก / ยืนยันออเดอร์',layers:['B','C'],size:'M',what:'customers · customer_tags เชื่อม orders (ปิดการขาย = ลงคิวใน M7) → reminder ติดตามทาง LINE',why:'CRM เกิดจากคิว ไม่ต้องคีย์ซ้ำ'}
+ ]}
+];
+
+
+var REQS=[
+ {id:'R0',title:'ความต้องการหลัก',src:'ชีต "สิ่งที่ต้องการ"',items:[
+  {id:'R0.1',t:'ทำงานได้ทุกที่ ไม่ผูกกับคอมเครื่องใดเครื่องหนึ่ง — ตอนนี้ต้องทำที่เครื่องเดียว ไปที่อื่นทำต่อไม่ได้',m:'P0: ไฟล์ขึ้น Drive/Sheets + Claude Project ต่อ connector'},
+  {id:'R0.2',t:'สั่งงานผ่านมือถือได้',m:'C LINE + LIFF · D Claude บนมือถือ · เว็บ mobile'},
+  {id:'R0.3',t:'แจ้งเตือนทางมือถือ (Notion หรือ LINE)',m:'C LINE push (08:00 brief · 14:00 คิว · alert) — แนะนำ LINE เพราะทีมอยู่ใน LINE แล้ว'},
+  {id:'R0.4',t:'อยากได้วิธีจัดการ on cloud',m:'B Supabase + Vercel ทั้งระบบ'}
+ ]},
+ {id:'R1',title:'HR — Payroll',src:'ชีต HR · ทุกวันที่ 26 ฟ้ารวบรวมข้อมูล → HR outsource คำนวณ → บัญชี cross-check → ฟ้าอนุมัติ → upload ธนาคาร',items:[
+  {id:'R1.1',t:'ระบบติดตาม/รวบรวมข้อมูลที่ต้องตามจากคนอื่น: วันทำงานพนักงานรายวัน (พม่า) · วันทำงาน + OT ขนส่ง · วันหยุดรายคน · ใบบันทึกวันทำงานคลัง/แม่บ้านคลัง (รูป) · สลับวันหยุดรายเดือน · เงินเพิ่มพิเศษ · เงินหัก · คอนเฟิร์มเงินเบิกกับ HR',m:'M1 1.3 · C+B · P3'},
+  {id:'R1.2',t:'งานที่ฟ้าต้องทำต่อทุกเดือน: ส่งใบบันทึกวันทำงานให้บัญชี · ส่งวันทำงาน/วันหยุด · สลับหยุดออฟฟิศ+คลัง · เงินเพิ่ม/หักออฟฟิศ · ค่าคอมฝ่ายขาย · คอนเฟิร์มเงินเบิก+เงินกู้ · กรอกฟอร์มให้ HR',m:'M1 1.3 · วันที่ 26 bot รวมไฟล์ให้ HR · P3'},
+  {id:'R1.3',t:'HR ส่งไฟล์สรุป → บัญชีตรวจเทียบเดือนก่อน เพราะมี fixed cost ที่ต้องเท่าเดิม',m:'M1 1.1 · A payroll-check · P0'},
+  {id:'R1.4',t:'★ ขั้น "ฟ้า review และอนุมัติ" — อยากให้ AI ช่วยตรวจ',m:'M1 1.1 · A payroll-check · P0'},
+  {id:'R1.5',t:'★ ขั้น "HR ส่งไฟล์ให้ฟ้าตรวจและ upload เข้าธนาคาร" — อยากให้ AI ช่วยตรวจ',m:'M1 1.2 · A ตรวจไฟล์ธนาคาร vs ตาราง HR · P0'},
+  {id:'R1.6',t:'ถ้าทำไม่ครบระบบ ให้ focus ที่ช่วยฟ้าตรวจสอบ',m:'ยึดตาม: ไม่ทำ payroll engine'},
+  {id:'R1.7',t:'HR ส่วนสอง — แจ้งคนเข้า/ออก: วันเริ่ม-จบ · ประกันสังคม · วันหยุด · เงินเดือน · ตำแหน่ง · แอด LINE HR',m:'M1 1.4 · B employees + C LIFF · P3'}
+ ]},
+ {id:'R2',title:'จัดซื้อต่างประเทศ & สต๊อก',src:'ชีต จัดซื้อ',items:[
+  {id:'R2.1',t:'วางแผน MIN/MAX คำนวณ lead time และอื่น ๆ',m:'M2 2.1 · Product Master · P0'},
+  {id:'R2.2',t:'ดู stock ตัวไหน ≤ MIN — ตอนนี้ให้ AI ดูจาก Google Sheet สต๊อกหลัก แล้วส่งกลับเป็นชีตแผนสั่งซื้อ',m:'M2 2.1 · A คงไว้ → P1 สร้างจาก DB'},
+  {id:'R2.3',t:'★ ไม่ใช่แค่ต่ำกว่า min แล้วสั่งได้เลย ต้องคำนึง: สั่งไปแล้วหรือยัง · ผลิตเสร็จต้องสั่งปล่อยไหม · ของกำลังมาถึงวันไหน · รุ่นทดแทนหมดหรือยัง ขายรุ่นทดแทนให้หมดด้วย',m:'M2 2.2 · B purchase_orders / shipments / replacement_of · P1'},
+  {id:'R2.4',t:'วิเคราะห์เสร็จ → ดำเนินการ + บันทึกสถานะ: ต้องสั่ง → แจ้งพนักงานออก PO อีเมล supplier · ผลิตเสร็จ → แจ้งโรงงานทางอีเมล · ปล่อยแล้ว → ตามวันของเข้าทางอีเมล',m:'M2 2.3 + 2.4 · P1'},
+  {id:'R2.5',t:'★★ อยากจริงจังกับการวางระบบมาก — 4 ส่วน (AI / ฟ้า / พนักงาน / Supplier) ไม่เชื่อมกัน ไม่มีแกนหลักรับข้อมูล ตั้งต้นหลายทีแล้วก็กลับมาไม่ตรงกัน',m:'M2 2.5 · ฐานข้อมูลกลาง + เจ้าของต่อสถานะ · P1'},
+  {id:'R2.6',t:'ซื้อในประเทศไม่ซ้ำซ้อน: สั่ง → ของมา → วางบิล → ชำระ ส่วนใหญ่คุยทาง LINE',m:'A ap-check · P0'},
+  {id:'R2.7',t:'ไม่มีแผนกจัดซื้อและบัญชี มีแค่ฟ้า + สำนักงานบัญชี งานหนักอยู่ที่ฟ้าทุกขั้น',m:'หลักออกแบบ: บัญชี/พนักงานทำ ฟ้าอนุมัติ'}
+ ]},
+ {id:'R3',title:'การจ่ายเงินต่างประเทศ',src:'ชีต จัดซื้อ (ต่อ)',items:[
+  {id:'R3.1',t:'เงื่อนไขต่างกันแต่ละเจ้า: มัดจำ 30% / ไม่มีมัดจำ',m:'suppliers.deposit_pct · P1'},
+  {id:'R3.2',t:'ผลิตเสร็จ สั่งปล่อย → supplier ส่ง invoice ทางเมล: จ่ายที่เหลือ 70% / จ่าย 100% · freight รวมในบิล / แยกบิลจ่ายคนละที',m:'M3 3.1 · invoice.kind + payments.kind · P1'},
+  {id:'R3.3',t:'ของถึงไทย → shipping วางบิลค่าขนส่ง+ภาษีทาง LINE จ่ายล่วงหน้า — ต้องเช็คเองคร่าว ๆ (VAT 7% + อากร 5% + ค่าดำเนินการตู้ละ ~28,000)',m:'M3 3.2 · A ap-check ประมาณภาษี (ยืนยันพิกัดก่อน) · P0'},
+  {id:'R3.4',t:'★ อยากจริงจัง จ่ายเงินเยอะ human error เยอะ ต้องดู 6 ข้อ: จำนวนตรง/ยัดของมาไหม · ราคาถูกไหม · เคยจ่าย/มัดจำแล้วไหม · จ่าย freight ซ้ำไหม · จ่าย shipping ซ้ำ invoice เดิมไหม · ของเข้าครบตามที่จ่ายไหม',m:'M3 3.1–3.4 · P0 → P1'},
+  {id:'R3.5',t:'ของในประเทศ จ่ายแค่ค่าของ วางบิลแล้วจ่ายตามรอบ ดู ยอดถูก + จำนวนครบ/เกิน',m:'A ap-check · P0'},
+  {id:'R3.6',t:'ปัญหาที่เจอ: ยอดไม่ถูกแต่โอน · ไม่มีต้นทุนในรายการก็โอน · มัดจำแล้วแต่จ่าย 100% · ไม่มีบันทึกว่าจ่าย freight หรือยัง',m:'M3 3.1 · constraint + UNIQUE + Σ ≤ PO · P1'}
+ ]},
+ {id:'R4',title:'บัญชี — รายรับ & ตัวแทน',src:'ชีต บัญชี',items:[
+  {id:'R4.1',t:'ใช้ FlowAccount: ได้เงินครบไหม · ยอดขายที่เปิดตรงกับที่ขายไหม พนักงานเปิดบิลต่ำแล้วเอาส่วนต่างไหม · เงินเข้าบัญชีครบไหม',m:'M4 4.1 bank-recon + 4.2 price-audit · A · P0'},
+  {id:'R4.2',t:'ตัวแทน 3 ราย: ทำราคาส่งให้ เขาขายอีกราคา ลูกค้าโอนเข้าเรา เราคืนส่วนต่างเป็นค่าคอม',m:'dealers + M4 4.3 · P3'},
+  {id:'R4.3',t:'ต้องเช็คราคาทุนและโปรของแต่ละตัวแทน คำนวณค่าคอมให้',m:'M4 4.3 · A dealer-commission-check · P0 → P3'},
+  {id:'R4.4',t:'ตัวแทนส่งวางบิลมาให้ cross-check: ยอดตรงไหม วางบิลซ้ำไหม เคยวางบิลเก็บเงินเราแล้วหรือยัง',m:'M4 4.3 B dealer_claims UNIQUE(bl_no) + 4.4 C · P3'},
+  {id:'R4.5',t:'บัญชีสรุปเป็นตาราง (BL → INV → RE → วันรับชำระ → ทุน → ค่าคอม → หัก 3%) ฟ้าตรวจ: ทุนถูกไหม · วางบิลซ้ำไหม · ได้เงินครบแล้วใช่ไหม (จ่ายคอมเมื่อได้เงินแล้วเท่านั้น)',m:'M4 4.3 · A ตรวจ 3 ข้อ + Master Cost · P0 → P3'}
+ ]},
+ {id:'R5',title:'รถ 11 คัน & ประกัน',src:'ชีต บัญชี',items:[
+  {id:'R5.1',t:'บันทึก ประกัน / ภาษี / พรบ. + แจ้งเตือน + ตรวจสอบเอกสาร + จัดเก็บเอกสาร',m:'M5 5.1 + 5.2 · P3'},
+  {id:'R5.2',t:'บันทึกประวัติซ่อมบำรุง + ตรวจเสมือนธุรการฝ่ายขนส่ง: ราคาซ่อมสมเหตุสมผลไหม ระยะเวลาถูกไหม (ไม่ใช่เปลี่ยนน้ำมันเครื่องเดือนละ 2 ครั้ง)',m:'M5 5.3 · A fleet-anomaly · P3'},
+  {id:'R5.3',t:'ประเมินและวิเคราะห์ค่าใช้จ่ายส่วนนี้ นำเสนอแผนพัฒนา',m:'M5 5.3 · P3'},
+  {id:'R5.4',t:'ประกันต่าง ๆ: บันทึกแจ้งเตือนชำระเงิน + เก็บกรมธรรม์',m:'M5 5.1–5.2 · P3'}
+ ]},
+ {id:'R6',title:'ค่าใช้จ่าย & ต้นทุนสินค้า',src:'ชีต บัญชี',items:[
+  {id:'R6.1',t:'ค่าใช้จ่ายส่งเข้าทุกเดือน อยากให้วิเคราะห์ เปรียบเทียบแต่ละเดือน',m:'M6 6.1 · A expense-trend · P0'},
+  {id:'R6.2',t:'วิเคราะห์ต้นทุนของสินค้า',m:'M6 6.2 · landed cost อัตโนมัติ · P1'},
+  {id:'R6.3',t:'วิเคราะห์รุ่นขายดี จากข้อมูลจริงรายเดือน',m:'M6 6.3 · A · P0'},
+  {id:'R6.4',t:'วิเคราะห์ทำโปรโมชัน ประเมินราคาขายแต่ละช่องทาง (Shopee หัก 20% ต้องตั้งราคาเท่าไหร่)',m:'M6 6.4 · A costing-pricing · P0'}
+ ]},
+ {id:'R7',title:'คิวส่งของ',src:'ชีต คิวส่งของ',items:[
+  {id:'R7.1',t:'ขายทุกช่องทางแล้วลงคิวทาง LINE ด้วย template ฝ่ายขาย — ทำยังไงให้ดึงไปคิวได้ง่ายที่สุด · ควรทำระบบคิวแยกไม่ยุ่งกับ FlowAccount ไหม',m:'M7 7.1 · LIFF + parser · คำตอบ: แยก · P2'},
+  {id:'R7.2',t:'แอดมิน 2 ส่วน: ออฟฟิศใช้คอม · WFH ใช้มือถือ พิมพ์ลงคิวลำบาก — ขอวิธีลงคิวง่าย ๆ',m:'M7 7.1 · LIFF มือถือ เลือกรุ่น/สีจาก master · P2'},
+  {id:'R7.3',t:'ลูกค้าขอใบเสนอราคา/ใบเสร็จตามหลัง — ขอวิธีออกง่าย ๆ แอดมินออกเองผ่านมือถือ',m:'M7 7.4 · D สร้างเอกสาร FlowAccount + ส่งลิงก์ · P2'},
+  {id:'R7.4',t:'คีย์ใบเสนอราคาใน FlowAccount เพื่อจัดคิว cut-off 14:00 — ช่องไม่ตอบโจทย์ 100% คีย์ผิด → ส่งผิด · ฝ่ายจัดคิวไม่มั่นใจ report จดมือแยกอีกเล่ม',m:'M7 7.1–7.2 · คิวอยู่ใน DB · DoD P2 = เลิกจดสมุด'},
+  {id:'R7.5',t:'ดึงรายการใบเสนอราคาทั้งหมด มาแบ่งภาค เหนือ อีสาน กลาง ใต้',m:'M7 7.2 · zone/subzone อัตโนมัติ · P2'},
+  {id:'R7.6',t:'★ จัดคิวรถ 1 ชุด/1 คัน + สรุปพรุ่งนี้ออกกี่คัน — ความยากคือ: จังหวัดไปทางเดียวกัน · ไปได้กี่คิว · ไกลต้องเต็มคัน / ใกล้ (สระบุรี กทม.) ไม่เต็มก็ออกได้',m:'M7 7.3 · queue board + plan_runs · P2'},
+  {id:'R7.7',t:'ได้คิวเรียบร้อย → แอดมินเปิดใบส่งของใน FlowAccount',m:'M7 7.4 · P2'},
+  {id:'R7.8',t:'โทรเฟิร์มลูกค้าว่าไปถึงวันไหน',m:'M7 7.6 · คนทำ bot เตรียมลิสต์'},
+  {id:'R7.9',t:'ทำโลเคชั่นและข้อมูลให้ขนส่งทาง LINE',m:'M7 7.5 · C manifest ต่อคัน · P2'},
+  {id:'R7.10',t:'ส่งถึงลูกค้า → เก็บเงิน → แอดมินเปิดใบกำกับ/ใบเสร็จ',m:'M7 7.5 · คนขับกดปุ่ม → ใบเสร็จ · P2'}
+ ]},
+ {id:'R8',title:'การตลาด',src:'ชีต การตลาด',items:[
+  {id:'R8.1',t:'อัปเดตเทรนด์ตลอดเวลา หาเทรนด์ ผลิตคอนเทนต์ใหม่ ๆ',m:'M8 8.1 · A · P0'},
+  {id:'R8.2',t:'วิเคราะห์คู่แข่ง ทั้งการตลาด ราคา และโปรโมชัน',m:'M8 8.2 · A competitor-scan · P0'},
+  {id:'R8.3',t:'วางแผนผลิตคอนเทนต์แบบ automation เป็นคลิป ภาพ หรือบทความ',m:'M8 8.3 · A · P0'},
+  {id:'R8.4',t:'วางแผน 30 วัน ตามเทรนด์ + คำคม + วันแม่/วันต่าง ๆ + คอนเทนต์ของเรา',m:'M8 8.1 · A content-calendar-30d · P0'},
+  {id:'R8.5',t:'โพสต์อัตโนมัติ — ถ้ายาก ทำตารางส่งแอดมินโพสต์ได้ แต่ครบทั้งแคปชัน + # + เรียงวันชัดเจน',m:'M8 8.4 · เริ่มจากตาราง · P0'}
+ ]},
+ {id:'R9',title:'เช็คการตอบของแอดมิน (Messenger)',src:'ชีต เช็คการตอบของแอดมิน · "เหมือนหัวหน้าแอดมิน" เน้น Messenger',items:[
+  {id:'R9.1',t:'อยากรู้วันนี้มีกี่แชท',m:'M9 9.1 · P4 (ระหว่างรอ: export Meta Business Suite)'},
+  {id:'R9.2',t:'แยกแชทผี จะได้เข้าไปกดแบน',m:'M9 9.1 · spam score · P4'},
+  {id:'R9.3',t:'แต่ละแชท แอดมินคนไหนตอบเท่าไหร่',m:'M9 9.1 · admin_daily_stats · P4'},
+  {id:'R9.4',t:'การตอบเป็นไง ตอบดีไหม คุยกับลูกค้าดีไหม ข้อมูลครบถ้วนไหม',m:'M9 9.2 · A chat-audit (ต้องมี KB + SOP) · P4'},
+  {id:'R9.5',t:'เก็บประวัติ FAQ มาสอนพนักงาน หรือทำ AI ถามตอบในองค์กรสำหรับแอดมินใหม่',m:'M9 9.3 · A + C bot + D faq.search · P4'},
+  {id:'R9.6',t:'การติดตามลูกค้า',m:'M9 9.4 · B customers + C reminder · P4'},
+  {id:'R9.7',t:'การติด TAG เพื่อวิเคราะห์และติดตามลูกค้า',m:'M9 9.4 · customer_tags · P4'},
+  {id:'R9.8',t:'เช็คว่าปิดการขายออเดอร์ไหนบ้าง — ต้องกดยืนยันคำสั่งซื้อ',m:'M9 9.4 เชื่อม M7 (ปิดการขาย = ลงคิว) · P2/P4'}
+ ]}
+];
+function renderReqs(){
+  var root=document.getElementById('reqs');if(!root)return;var html='';
+  REQS.forEach(function(g){
+    html+='<div class="mod" id="'+g.id+'"><div class="mh"><span class="mid">'+g.id+'</span><h3>'+esc(g.title)+'</h3><div class="note">'+esc(g.src)+'</div></div>';
+    g.items.forEach(function(it){
+      html+='<div class="item req" data-req="'+it.id+'"><div class="no">'+it.id.replace(/^R\d+\./,'')+'</div>'
+        +'<div><span class="task">'+esc(it.t)+'</span><div class="why req">'+esc(it.m)+'</div></div>'
+        +'<div class="dec" role="group" aria-label="ยืนยัน '+it.id+'"><button type="button" data-v="ok">ตรง</button><button type="button" data-v="cut">ไม่ตรง</button></div></div>';
+    });
+    html+='</div>';
+  });
+  root.innerHTML=html;
+}
+function applyReqs(){
+  document.querySelectorAll('.item.req').forEach(function(el){
+    var id=el.getAttribute('data-req');var v=state.reqs[id];
+    el.querySelectorAll('.dec button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false');});
+  });
+}
+var KEY='kc-review-v1';
+var state={reviewer:'',decisions:{},comments:{},filter:{},reqs:{}};
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);state.reviewer=o.reviewer||'';state.decisions=o.decisions||{};state.comments=o.comments||{};state.filter=o.filter||{};state.reqs=o.reqs||{};}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lvClass(v){if(/สูงมาก/.test(v))return 'lv max';if(/สูง/.test(v))return 'lv hi';if(/ไม่จำเป็น|ต่ำ/.test(v))return 'lv no';return 'lv';}
+
+function renderModules(){
+  var root=document.getElementById('modules');var html='';
+  MODULES.forEach(function(m){
+    html+='<div class="mod" id="'+m.id+'"><div class="mh"><span class="mid">'+m.id+'</span><h3>'+esc(m.title)+'</h3>'+(m.note?'<div class="note">'+esc(m.note)+'</div>':'')+'</div>';
+    m.items.forEach(function(it){
+      var tags=it.layers.map(function(l){return '<span class="tag" data-layer="'+l+'">'+l+'</span>';}).join('');
+      html+='<div class="item" data-item="'+it.id+'" data-layers="'+it.layers.join(',')+'">'
+        +'<div class="no">'+it.id+'</div>'
+        +'<div><span class="task">'+esc(it.task)+'</span><span class="tags">'+tags+'</span><span class="size">'+esc(it.size)+'</span>'
+        +'<div class="what">'+esc(it.what)+'</div>'+(it.why?'<div class="why">'+esc(it.why)+'</div>':'')+'</div>'
+        +'<div class="dec" role="group" aria-label="ตัดสิน '+it.id+'"><button type="button" data-v="ok">เห็นด้วย</button><button type="button" data-v="edit">แก้</button><button type="button" data-v="cut">ตัด</button></div>'
+        +'</div>';
+    });
+    html+='<div class="cbox" data-c="'+m.id+'"></div></div>';
+  });
+  root.innerHTML=html;
+  var mb=document.querySelector('#matrix tbody');
+  mb.innerHTML=MODULES.map(function(m){return '<tr><td><b>'+m.id+'</b> '+esc(m.title)+'</td>'+m.matrix.map(function(v){return '<td class="c"><span class="'+lvClass(v)+'">'+esc(v)+'</span></td>';}).join('')+'</tr>';}).join('');
+}
+function renderComments(){
+  document.querySelectorAll('.cbox').forEach(function(box){
+    var id=box.getAttribute('data-c');
+    var sec=box.closest('section.sec');var title=sec?sec.getAttribute('data-title'):id;
+    var mod=MODULES.filter(function(m){return m.id===id;})[0];if(mod)title=mod.id+' '+mod.title;
+    box.innerHTML='<label for="c-'+id+'"><span>คอมเมนต์ · '+esc(title)+'</span><span class="saved" id="sv-'+id+'"></span></label><textarea id="c-'+id+'" placeholder="พิมพ์ความเห็น ข้อแก้ไข หรือคำถามตรงนี้ — บันทึกอัตโนมัติ"></textarea>';
+    var ta=box.querySelector('textarea');ta.value=state.comments[id]||'';
+    var t;ta.addEventListener('input',function(){state.comments[id]=ta.value;clearTimeout(t);t=setTimeout(function(){save();var s=document.getElementById('sv-'+id);if(s){s.textContent='บันทึกแล้ว';setTimeout(function(){s.textContent='';},1500);}updateStat();},350);});
+  });
+}
+function applyDecisions(){
+  document.querySelectorAll('.item').forEach(function(el){
+    var id=el.getAttribute('data-item');var v=state.decisions[id];
+    el.querySelectorAll('.dec button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false');});
+  });
+}
+function applyFilter(){
+  var active=Object.keys(state.filter).filter(function(k){return state.filter[k];});
+  document.querySelectorAll('.chip[data-layer]').forEach(function(c){c.classList.toggle('on',!!state.filter[c.getAttribute('data-layer')]);c.setAttribute('aria-pressed',state.filter[c.getAttribute('data-layer')]?'true':'false');});
+  document.querySelectorAll('.item').forEach(function(el){
+    if(!active.length){el.classList.remove('dim');return;}
+    var la=el.getAttribute('data-layers');if(!la){el.classList.remove('dim');return;}var ls=la.split(',');
+    var hit=active.some(function(a){return ls.indexOf(a)>=0;});
+    el.classList.toggle('dim',!hit);
+  });
+}
+function updateStat(){
+  var total=0;MODULES.forEach(function(m){total+=m.items.length;});
+  var done=Object.keys(state.decisions).filter(function(k){return state.decisions[k];}).length;
+  var cm=Object.keys(state.comments).filter(function(k){return (state.comments[k]||'').trim();}).length;
+  var rt=0,rd=0;REQS.forEach(function(g){g.items.forEach(function(it){rt++;if(state.reqs[it.id])rd++;});});
+  document.getElementById('stat').innerHTML='ยืนยันความต้องการ <b>'+rd+'</b>/'+rt+' · ตัดสินโซลูชัน <b>'+done+'</b>/'+total+' · คอมเมนต์ <b>'+cm+'</b>';
+}
+function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2200);}
+
+function buildMarkdown(){
+  var D={ok:'เห็นด้วย',edit:'แก้',cut:'ตัด'};
+  var d=new Date();var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var out=[];
+  out.push('# รีวิว: KingCool AI Transformation — สถาปัตยกรรม 9 ระบบ');
+  out.push('ผู้รีวิว: '+(state.reviewer||'-')+' · วันที่: '+ds);
+  out.push('');
+  var total=0,cnt={ok:0,edit:0,cut:0};
+  MODULES.forEach(function(m){m.items.forEach(function(it){total++;var v=state.decisions[it.id];if(v&&cnt[v]!=null)cnt[v]++;});});
+  out.push('สรุป: เห็นด้วย '+cnt.ok+' · แก้ '+cnt.edit+' · ตัด '+cnt.cut+' · ยังไม่ตัดสิน '+(total-cnt.ok-cnt.edit-cnt.cut)+' (จาก '+total+' ข้อ)');
+  out.push('');
+  var secs=document.querySelectorAll('section.sec');
+  secs.forEach(function(sec){
+    var id=sec.id;var title=sec.querySelector('h2').textContent;
+    var body=[];
+    if(id==='sR'){
+      var okc=0,bad=[];REQS.forEach(function(g){g.items.forEach(function(it){var v=state.reqs[it.id];if(v==='ok')okc++;if(v==='cut')bad.push('- [ไม่ตรง] '+it.id+' '+it.t);});});
+      body.push('ยืนยันว่าตรง '+okc+' ข้อ · ไม่ตรง '+bad.length+' ข้อ');body=body.concat(bad);body.push('');
+    }
+    if(id==='s4'){
+      MODULES.forEach(function(m){
+        var lines=[];
+        m.items.forEach(function(it){var v=state.decisions[it.id];if(v)lines.push('- ['+D[v]+'] '+it.id+' '+it.task+' ('+it.layers.join('+')+')');});
+        var c=(state.comments[m.id]||'').trim();
+        if(lines.length||c){body.push('### '+m.id+' '+m.title);body=body.concat(lines);if(c)body.push('> '+c.replace(/\n/g,'\n> '));body.push('');}
+      });
+    }
+    var sc=(state.comments[id]||'').trim();
+    if(sc){body.push('> '+sc.replace(/\n/g,'\n> '));body.push('');}
+    if(body.length){out.push('## '+title);out=out.concat(body);}
+  });
+  if(out.length<=4)out.push('(ยังไม่มีคอมเมนต์หรือการตัดสิน)');
+  return out.join('\n')+'\n';
+}
+function showMd(md){
+  var m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-label','Markdown ที่ export');
+  m.innerHTML='<div class="pane"><header><b>คัดลอก Markdown นี้ส่งให้ต้น</b><span><button class="btn" type="button" id="md-copy">คัดลอก</button> <button class="btn" type="button" id="md-close">ปิด</button></span></header><textarea id="md-text" readonly></textarea></div>';
+  document.body.appendChild(m);var ta=m.querySelector('#md-text');ta.value=md;ta.focus();ta.select();
+  m.querySelector('#md-close').addEventListener('click',function(){m.remove();});
+  m.addEventListener('click',function(e){if(e.target===m)m.remove();});
+  m.querySelector('#md-copy').addEventListener('click',function(){
+    var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(md).then(function(){toast('คัดลอกแล้ว');});ok=true;}}catch(e){}
+    if(!ok){ta.select();try{document.execCommand('copy');toast('คัดลอกแล้ว');}catch(e){}}
+  });
+}
+function exportMd(){
+  var md=buildMarkdown();var name='review-kingcool-'+(state.reviewer||'reviewer').replace(/[\\/:*?"<>|\s]+/g,'_')+'.md';
+  var useCap=window.claude&&typeof window.claude.use==='function';
+  if(useCap){
+    window.claude.use('downloads').then(function(dl){
+      if(dl&&typeof dl.save==='function'){
+        return dl.save({filename:name,data:md}).then(function(){toast('บันทึกไฟล์แล้ว');}).catch(function(e){if(!(e&&e.code==='declined'))showMd(md);});
+      }
+      showMd(md);
+    }).catch(function(){showMd(md);});
+    return;
+  }
+  try{var blob=new Blob([md],{type:'text/markdown;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);toast('ดาวน์โหลดแล้ว');}catch(e){showMd(md);}
+}
+function buildToc(){
+  var toc=document.getElementById('toc');var html='';
+  document.querySelectorAll('section.sec').forEach(function(sec){
+    html+='<a href="#'+sec.id+'">'+esc(sec.getAttribute('data-title'))+'</a>';
+    if(sec.id==='s4')MODULES.forEach(function(m){html+='<a class="sub" href="#'+m.id+'">'+m.id+' '+esc(m.title)+'</a>';});
+  });
+  toc.innerHTML=html;
+  var links=toc.querySelectorAll('a:not(.sub)');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('cur',l.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('section.sec').forEach(function(s){io.observe(s);});
+  }
+}
+
+load();
+renderModules();renderReqs();renderComments();buildToc();applyDecisions();applyReqs();applyFilter();updateStat();
+var rv=document.getElementById('reviewer');rv.value=state.reviewer;rv.addEventListener('input',function(){state.reviewer=rv.value;save();});
+document.getElementById('modules').addEventListener('click',function(e){
+  var b=e.target.closest('.dec button');if(!b)return;
+  var id=b.closest('.item').getAttribute('data-item');var v=b.getAttribute('data-v');
+  state.decisions[id]=(state.decisions[id]===v)?'':v;save();applyDecisions();updateStat();
+});
+document.getElementById('reqs').addEventListener('click',function(e){
+  var b=e.target.closest('.dec button');if(!b)return;
+  var id=b.closest('.item.req').getAttribute('data-req');var v=b.getAttribute('data-v');
+  state.reqs[id]=(state.reqs[id]===v)?'':v;save();applyReqs();updateStat();
+});
+document.querySelectorAll('.chip[data-layer]').forEach(function(c){c.addEventListener('click',function(){var l=c.getAttribute('data-layer');state.filter[l]=!state.filter[l];save();applyFilter();});});
+document.getElementById('btn-export').addEventListener('click',exportMd);
+document.getElementById('btn-clear').addEventListener('click',function(){if(!confirm('ล้างคอมเมนต์และการตัดสินทั้งหมดในเครื่องนี้?'))return;state.decisions={};state.comments={};state.reqs={};save();applyDecisions();applyReqs();renderComments();updateStat();toast('ล้างแล้ว');});
+})();
+</script>
