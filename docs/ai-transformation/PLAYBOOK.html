@@ -1,0 +1,555 @@
+<title>KingCool Consult Playbook</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF2F3; --card:#FFFFFF; --card-2:#E4EBEC; --ink:#0F1618; --ink-mid:#465257; --ink-lo:#78868B;
+  --line:#D2DBDD; --line-2:#B7C3C6;
+  --accent:#00654C; --accent-ink:#FFFFFF; --accent-soft:#D8EDE6;
+  --time:#B4400F; --time-soft:#FBE6DB;
+  --now:#00654C;
+  --do:#00654C; --do-soft:#D8EDE6; --bridge:#8A5A00; --bridge-soft:#FAEED2; --dev:#3F4EA8; --dev-soft:#E2E6FA;
+  --stop:#A81F1F; --stop-soft:#FAE2E2;
+  --shadow:0 1px 2px rgba(15,22,24,.05),0 10px 24px -14px rgba(15,22,24,.25);
+  --fd:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1113; --card:#141C1F; --card-2:#1D272A; --ink:#E6EDEE; --ink-mid:#A2B0B4; --ink-lo:#7A888C;
+  --line:#263034; --line-2:#374448;
+  --accent:#4FCFA8; --accent-ink:#0B1113; --accent-soft:#12302A;
+  --time:#F0894F; --time-soft:#3A2013; --now:#4FCFA8;
+  --do:#4FCFA8; --do-soft:#12302A; --bridge:#E8B65A; --bridge-soft:#3A2E12; --dev:#9AA6F5; --dev-soft:#1F2547;
+  --stop:#F08A82; --stop-soft:#3A1A19;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1113; --card:#141C1F; --card-2:#1D272A; --ink:#E6EDEE; --ink-mid:#A2B0B4; --ink-lo:#7A888C;
+  --line:#263034; --line-2:#374448;
+  --accent:#4FCFA8; --accent-ink:#0B1113; --accent-soft:#12302A;
+  --time:#F0894F; --time-soft:#3A2013; --now:#4FCFA8;
+  --do:#4FCFA8; --do-soft:#12302A; --bridge:#E8B65A; --bridge-soft:#3A2E12; --dev:#9AA6F5; --dev-soft:#1F2547;
+  --stop:#F08A82; --stop-soft:#3A1A19;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fd);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 80px}
+h1,h2,h3{margin:0;line-height:1.28;text-wrap:balance;font-weight:700}
+h1{font-size:1.5rem;letter-spacing:-.01em}
+h2{font-size:1.18rem}
+h3{font-size:1rem;font-weight:600}
+p{margin:0 0 .7em}
+ul,ol{margin:.3em 0 .7em;padding-left:1.25em}
+li{margin:.22em 0}
+b,strong{font-weight:700}
+code{font-family:var(--fm);font-size:.85em;background:var(--card-2);padding:.08em .35em;border-radius:4px}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;box-shadow:var(--shadow)}
+.bar .r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clock{font-family:var(--fm);font-weight:600;font-size:1.05rem;color:var(--time);font-variant-numeric:tabular-nums}
+.nowblk{flex:1;min-width:140px;font-size:.86rem;color:var(--ink-mid)}
+.nowblk b{color:var(--ink)}
+.btn{font:inherit;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jump{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--ink-mid);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--bg)}
+.jump a.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* head */
+header.top{padding-block:20px 12px}
+.kicker{font-size:.74rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-lo)}
+header.top .sub{color:var(--ink-mid);font-size:.9rem;margin-top:6px}
+/* section */
+section{padding-block:22px;border-top:1px solid var(--line)}
+section>h2{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+section>h2 .tag{font-family:var(--fm);font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--card-2);color:var(--ink-mid)}
+/* rule box */
+.rule{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 16px;box-shadow:var(--shadow)}
+.rule .q{display:grid;grid-template-columns:26px 1fr;gap:6px 10px;margin:8px 0}
+.rule .q .n{font-family:var(--fm);font-weight:600;color:var(--accent)}
+.rule .q .a{grid-column:2;font-size:.88rem;color:var(--ink-mid);margin-top:-2px}
+.say{margin-top:12px;padding:11px 13px;background:var(--accent-soft);border-radius:10px;font-size:.93rem}
+.say::before{content:"พูดประโยคนี้";display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+/* blocks */
+.blk{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.blk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 14px;align-items:start}
+.blk>summary::-webkit-details-marker{display:none}
+.blk>summary .t{font-family:var(--fm);font-weight:600;font-size:.82rem;color:var(--time);background:var(--time-soft);border-radius:7px;padding:4px 6px;text-align:center;white-space:nowrap}
+.blk>summary .h{font-weight:700;font-size:1rem}
+.blk>summary .m{font-size:.86rem;color:var(--ink-mid);margin-top:2px}
+.blk[open]>summary{border-bottom:1px solid var(--line);background:var(--card-2)}
+.blk .body{padding:12px 14px 14px}
+.blk.on{border-color:var(--now);border-width:2px}
+.blk.on>summary .t{background:var(--accent);color:var(--accent-ink)}
+.blk.keep{border-left:5px solid var(--stop)}
+.blk .she{background:var(--accent-soft);border-radius:8px;padding:8px 11px;font-size:.88rem;margin:8px 0}
+.blk .she::before{content:"เธอทำเอง · ";font-weight:700;color:var(--accent)}
+.warn{background:var(--stop-soft);border-left:4px solid var(--stop);border-radius:0 9px 9px 0;padding:9px 12px;font-size:.89rem;margin:9px 0}
+.warn::before{content:"ระวัง · ";font-weight:700;color:var(--stop)}
+.tip{background:var(--bridge-soft);border-left:4px solid var(--bridge);border-radius:0 9px 9px 0;padding:9px 12px;font-size:.89rem;margin:9px 0}
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:520px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);font-size:.76rem;font-weight:600;letter-spacing:.03em;color:var(--ink-mid);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.w{white-space:nowrap}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.pill.do{background:var(--do-soft);color:var(--do)}
+.pill.br{background:var(--bridge-soft);color:var(--bridge)}
+.pill.dv{background:var(--dev-soft);color:var(--dev)}
+/* cut order */
+.cut{counter-reset:c;list-style:none;padding:0;margin:8px 0}
+.cut li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:9px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.cut li:last-child{border-bottom:0}
+.cut li::before{content:counter(c);font-family:var(--fm);font-size:.78rem;font-weight:600;color:var(--ink-lo);background:var(--card-2);border-radius:5px;height:21px;display:grid;place-items:center}
+/* checklist */
+.chk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;box-shadow:var(--shadow)}
+.chk h3{margin:12px 0 4px;font-size:.92rem;color:var(--ink-mid)}
+.chk label{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem;cursor:pointer;align-items:start}
+.chk label:last-child{border-bottom:0}
+.chk input[type=checkbox]{width:19px;height:19px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.chk input:checked+span{color:var(--ink-lo);text-decoration:line-through}
+.chk .gate{background:var(--stop-soft);margin-inline:-14px;padding-inline:14px;border-radius:8px}
+.prog{font-family:var(--fm);font-size:.8rem;color:var(--ink-mid);padding:8px 0 4px;border-bottom:1px solid var(--line)}
+/* prompt box */
+.pr{position:relative;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0}
+.pr pre{margin:0;font-family:var(--fm);font-size:.78rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.pr .cp{position:absolute;top:7px;right:7px;font-size:.74rem;padding:3px 8px}
+.foot{padding-block:22px;color:var(--ink-lo);font-size:.83rem;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 15px;border-radius:999px;font-size:.87rem;z-index:60}
+@media (max-width:520px){
+  .blk>summary{grid-template-columns:64px 1fr;gap:9px;padding:11px 12px}
+  .blk>summary .t{font-size:.74rem}
+  h1{font-size:1.3rem}
+}
+</style>
+
+<div class="wrap">
+<div class="bar">
+  <div class="r1">
+    <span class="clock" id="clock">--:--</span>
+    <span class="nowblk" id="nowblk">กด <b>เริ่มจับเวลา</b> เมื่อเริ่มคุยกับคุณฟ้า</span>
+    <button class="btn go" id="startbtn" type="button">เริ่มจับเวลา</button>
+  </div>
+  <nav class="jump" id="jump">
+    <a href="#pre">ก่อนเข้าห้อง</a><a href="#rule">เกณฑ์ตัด</a><a href="#am">เช้า 3 ชม.</a><a href="#pm">บ่าย 4 ชม.</a><a href="#tab">ตาราง ทำเลย/dev</a><a href="#q">คำถาม</a><a href="#close">ปิด</a>
+  </nav>
+</div>
+
+<header class="top">
+  <div class="kicker">Playbook หน้างาน · วันที่ไป on-site</div>
+  <h1>คุณฟ้า KingCool — เช้า 3 ชม. สอน · บ่าย 4 ชม. consult</h1>
+  <div class="sub">ตกลงราคาแล้ว มัดจำ 50% · อีก 50% เก็บหลังจบวันนี้ → วันนี้คือ <b>การส่งมอบ</b> ไม่ใช่การขาย · การขายเฟสถัดไปคุยตอนปิด แบบไม่กดดัน</div>
+</header>
+
+<section id="pre">
+  <h2><span class="tag">00</span>เช็ค 3 อย่างก่อนเดินเข้าห้อง</h2>
+  <div class="chk" id="chk-pre">
+    <label><input type="checkbox" id="p1"><span><b>แพ็กเกจ Claude ของคุณฟ้า</b> — ถ้าเป็น Free จะไม่มี Projects บล็อก T1 พังทั้งบล็อก ต้องรู้ก่อนเพื่อเตรียมทางสำรอง</span></label>
+    <label><input type="checkbox" id="p2"><span><b>"ผูกเครื่องเดียว" คืออะไรจริง ๆ</b> — ขอดูหน้าจอที่เธอทำอยู่ 5 นาทีแรก ถ้าวินิจฉัยผิด การย้ายขึ้น Drive ไม่แก้ปัญหา</span></label>
+    <label><input type="checkbox" id="p3"><span><b>pre-run เดโมทั้ง 5 ตัวกับไฟล์จริง</b> — ในห้องโชว์ผล pre-run ก่อน แล้วรันสดเป็นของแถม</span></label>
+    <label><input type="checkbox" id="p4"><span>ขอไฟล์: HR ส.ค.+ก.ค. · ไฟล์โอนธนาคาร · PI+PO+บิลชิปปิ้ง <b>ที่เป็น shipment เดียวกัน</b> · Sheet สต๊อก · ข้อความคิว 10 ข้อความ · ตารางค่าคอม · P&amp;L 6 เดือน · รายชื่อรถ</span></label>
+    <label><input type="checkbox" id="p5"><span>เปิด toolkit ไว้: Project instructions · prompt 3 แพทเทิร์น · Master 3 ชีต · template ลงคิว</span></label>
+  </div>
+</section>
+
+<section id="rule">
+  <h2><span class="tag">01</span>เกณฑ์ตัดหน้างาน — ใช้ทุกครั้งที่เธอถามว่า "ทำได้ไหม"</h2>
+  <div class="rule">
+    <div class="q"><span class="n">1</span><span><b>ของที่ต้องใช้ มีอยู่แล้วเป็นไฟล์หรือข้อความไหม</b></span><span class="a">ไม่มี → dev (ต้องสร้างข้อมูลก่อน เช่น Messenger, ประวัติซ่อม)</span></div>
+    <div class="q"><span class="n">2</span><span><b>ผลลัพธ์ต้องจำไว้ใช้รอบหน้า หรือกันซ้ำข้ามเดือนไหม</b></span><span class="a">ใช่ → dev (ต้องมีที่เก็บที่ล็อกได้)</span></div>
+    <div class="q"><span class="n">3</span><span><b>คนอื่นต้องเขียนข้อมูลเข้ามาพร้อมกันไหม</b></span><span class="a">ใช่ → dev (ต้องมีหน้าจอ/LINE) · ไม่ทั้ง 3 ข้อ → ทำเลยวันนี้</span></div>
+    <div class="say">ของมีอยู่แล้วเป็นไฟล์ บวกผลลัพธ์ใช้ครั้งเดียวจบ ทำได้เลยวันนี้ครับ<br>แต่ถ้าต้องจำข้ามรอบ กันซ้ำ หรือหลายคนเขียนพร้อมกัน ต้องมีสมุดกลาง อันนั้นคือส่วนที่ต้องพัฒนา</div>
+    <div class="tip"><b>ทางกลับที่ต้องพูดทุกครั้ง:</b> "ต้อง dev" ไม่ได้แปลว่ารอ 2 เดือน เกือบทุกเรื่องมีสะพานที่ใช้ได้ตั้งแต่พรุ่งนี้ และสะพานนั้นกลายเป็นโครงของระบบตอน dev พอดี</div>
+  </div>
+  <h3 style="margin-top:16px">ถ้าเวลาไม่พอ ตัดตามลำดับนี้</h3>
+  <ol class="cut">
+    <li>แชทแอดมิน Messenger — ไม่มี data วันนี้ เหลือเป็นการบ้าน</li>
+    <li>รถ 11 คัน — ส่ง template ชีตให้ทำเอง</li>
+    <li>ค่าใช้จ่าย/ต้นทุน — ถ้าทำในบล็อกเปิดบ่ายแล้ว ไม่ต้องซ้ำ</li>
+    <li>HR — ทำสดเช้าแล้ว บ่ายคุยแค่ "ใครส่งข้อมูลให้เธอ"</li>
+    <li>การตลาด — ทำสดเช้าแล้ว</li>
+    <li>ตัวแทน — ถ้าจำเป็นจริง ๆ ยกไปรอบรีวิว</li>
+  </ol>
+  <div class="warn"><b>ห้ามตัด:</b> บล็อกเงิน (จัดซื้อ + จ่ายเงิน) และ คิวส่งของ — สองเรื่องนี้คือ ROI และเป็นเหตุผลของ dev phase ทั้งหมด</div>
+</section>
+
+<section id="am">
+  <h2><span class="tag">AM</span>เช้า 3 ชม. — สอน</h2>
+  <p style="font-size:.93rem;color:var(--ink-mid)">ทุกนาทีผูกกับไฟล์จริงของเธอ · <b>เธอเป็นคนพิมพ์ ต้นห้ามแย่งคีย์บอร์ด</b> (ยกเว้นตอน setup) · ไม่บรรยายเกิน 10 นาทีติด</p>
+
+  <details class="blk" data-s="0" data-e="15">
+    <summary><span class="t">0:00<br>0:15</span><span><span class="h">เปิด — ดูของจริงก่อนสอน</span><span class="m">ขอดูวิธีที่เธอใช้ AI อยู่ตอนนี้ + ถามว่าวันนี้อยากได้อะไรกลับบ้าน</span></span></summary>
+    <div class="body">
+      <ul>
+        <li>"ขอดูหน่อยครับว่าตอนนี้พี่ใช้ AI ทำ StockPlan ยังไง" → ดูหน้าจอจริง วินิจฉัยว่า "ผูกเครื่องเดียว" คืออะไร</li>
+        <li>"วันนี้ถ้าได้อย่างเดียวกลับไป พี่อยากได้อะไร" → จดไว้ แล้วเอาไปปิดตอนท้าย</li>
+      </ul>
+      <div class="warn">อย่าเพิ่งประกาศเป้าหมายให้เธอ ฟังก่อนว่าเธอต้องการอะไร แล้วค่อยเชื่อมกับสิ่งที่เตรียมมา</div>
+    </div>
+  </details>
+
+  <details class="blk" data-s="15" data-e="45">
+    <summary><span class="t">0:15<br>0:45</span><span><span class="h">T1 · ย้ายขึ้น cloud</span><span class="m">Drive "KingCool Ops" + Claude Project + ทดสอบจากมือถือ</span></span></summary>
+    <div class="body">
+      <ul>
+        <li>สร้างโฟลเดอร์ 8 ชั้นตาม <code>toolkit/drive-folders.md</code></li>
+        <li>สร้าง Claude Project "KingCool Ops" → วาง Project instructions จาก toolkit</li>
+        <li>อัปโหลด Master 3 ชีตเข้า <code>00-Master</code></li>
+      </ul>
+      <div class="she">เธออัปโหลดไฟล์เอง แล้วหยิบมือถือขึ้นมาถาม Project จากมือถือเอง</div>
+      <div class="tip"><b>นี่คือข้อ 1 ในบรีฟของเธอ</b> ("ต้องทำที่เครื่องนี้เครื่องเดียว") พอทดสอบผ่าน ให้พูดออกมาว่าข้อนี้จบแล้ว</div>
+      <div class="warn">ไฟล์เงินเดือนและ Employee Master ตั้งสิทธิ์จำกัดตั้งแต่ตอนสร้าง อย่าแชร์ทั้งโฟลเดอร์แบบทุกคนที่มีลิงก์</div>
+    </div>
+  </details>
+
+  <details class="blk" data-s="45" data-e="90">
+    <summary><span class="t">0:45<br>1:30</span><span><span class="h">T2 · ตรวจ A เทียบ B ตามกฎ</span><span class="m">ไฟล์ HR ส.ค. เทียบ ก.ค. — งานที่เธอบอกว่าอยากให้ AI ช่วยตรวจ</span></span></summary>
+    <div class="body">
+      <p>กฎที่ใช้: คอลัมน์คงที่ต้องเท่าเดือนก่อน (ฐานเงินเดือน ค่าตำแหน่ง ค่าโทรศัพท์ ค่าทักษะ) · คนเข้า/ออกตรงที่ประกาศ · วันทำงาน × เรท = ค่าจ้าง · OT ผิดปกติ · ยอดรวมเทียบเดือนก่อน</p>
+      <div class="pr"><button class="btn cp" type="button" data-cp="p2t">ก๊อป</button><pre id="p2t">ไฟล์ A = ตารางเงินเดือนเดือนนี้
+ไฟล์ B = ตารางเงินเดือนเดือนก่อน
+Master = Employee Master
+
+ช่วยตรวจตามกฎนี้
+1. คอลัมน์คงที่ (ฐานเงินเดือน ค่าตำแหน่ง ค่าโทรศัพท์ ค่าทักษะ) ต้องเท่าเดือนก่อน ถ้าไม่เท่าให้แจ้ง
+2. คนที่มีใน A แต่ไม่มีใน B ต้องมีวันเริ่มงานใน Master ถ้าไม่มีให้แจ้ง
+3. จำนวนวันทำงาน คูณ เรทรายวัน ต้องเท่ากับค่าจ้างในไฟล์
+4. OT ที่สูงกว่าค่ากลางของแผนกเกิน 2 เท่า ให้แจ้ง
+
+ตอบเป็นตาราง: รายการ | ค่าใน A | ค่าใน B | ต่าง | สถานะ | เหตุผล
+สถานะใช้ได้ 3 แบบเท่านั้น: ตรงกับเอกสาร / ต่างจากเอกสาร / ไม่มีข้อมูลให้ตรวจ
+เรียงรายการที่ต่างขึ้นก่อน ตามยอดเงินจากมากไปน้อย
+ถ้าไม่พบข้อมูลให้บอกว่าไม่พบ ห้ามเติมเอง
+ทุกตัวเลขบอกด้วยว่ามาจากไฟล์ไหน แถวไหน</pre></div>
+      <div class="she">รอบ 2 เธอเพิ่มกฎเองอีก 1 ข้อ แล้วรันเอง — นี่คือจุดที่เธอ "ทำเป็น"</div>
+      <div class="warn"><b>ถ้าไฟล์สะอาดจะไม่เจออะไร = เดโมที่อ่อนที่สุด</b> ตกลงล่วงหน้าว่าให้เธอแก้ตัวเลขผิดลงไปเอง (เช่น OT 12 → 120 ชม.) แล้วรันซ้ำ มันจับได้ต่อหน้า และกลายเป็นของเธอ<br>ถ้าเจอของจริงที่เป็นเงินเดือนคนในตึก — ดูกันสองคน ไม่เปิดจอตอนมีพนักงาน</div>
+    </div>
+  </details>
+
+  <details class="blk" data-s="90" data-e="105">
+    <summary><span class="t">1:30<br>1:45</span><span><span class="h">พัก</span><span class="m">ชวนเธอกด export แชท Facebook จาก Meta Business Suite ไว้ (ใช้แถมตอนปิด)</span></span></summary>
+    <div class="body"><p>ใช้เวลา 10 นาที ได้ data สำหรับ chat-audit โดยไม่กินเวลาในห้อง</p></div>
+  </details>
+
+  <details class="blk" data-s="105" data-e="145">
+    <summary><span class="t">1:45<br>2:25</span><span><span class="h">T3 · อ่านเอกสาร → ตาราง → เทียบ</span><span class="m">PI + PO + บิลชิปปิ้งจริง — เรื่องที่เธอเจ็บที่สุด</span></span></summary>
+    <div class="body">
+      <div class="pr"><button class="btn cp" type="button" data-cp="p3t">ก๊อป</button><pre id="p3t">เอกสารที่แนบ = Proforma Invoice จาก supplier
+เทียบกับ = PO ใน FlowAccount และ ต้นทุนใน Product Master
+
+ขั้นที่ 1 อ่านเอกสารเป็นตารางก่อน: รายการ | รุ่น | จำนวน | ราคาต่อหน่วย | ยอดรวม | สกุลเงิน
+ถ้าเอกสารมีรอยแก้ด้วยปากกาหรือเขียนทับ ให้แจ้งว่าแก้ตรงไหน จากเท่าไหร่เป็นเท่าไหร่
+และอย่าเลือกให้เองว่าตัวไหนคือราคาจริง
+
+ขั้นที่ 2 ตอบทีละข้อ พร้อมสถานะ 3 แบบ
+(ตรงกับเอกสาร / ต่างจากเอกสาร / ไม่มีข้อมูลให้ตรวจ)
+1. จำนวนตรงกับที่สั่งไหม มีรายการที่ไม่ได้สั่งเพิ่มมาไหม
+2. ราคาต่อหน่วยตรงกับต้นทุนที่บันทึกไว้ไหม
+3. บิลนี้เคยจ่ายไปแล้วหรือยัง เคยจ่ายมัดจำไว้เท่าไหร่
+4. ค่า freight จ่ายไปแล้วหรือยัง วางบิลซ้ำไหม
+5. ค่าขนส่งและภาษีของชิปปิ้ง จ่ายแล้วหรือยัง ซ้ำ invoice เดิมไหม
+6. ของเข้าครบตามที่จ่ายไปไหม
+
+ขั้นที่ 3 สรุป: ยอดที่เอกสารรองรับ = เท่าไหร่
+รายการที่ยังไม่มีหลักฐาน = อะไรบ้าง
+ถ้าต้องประมาณภาษี ให้แสดงเป็นช่วงพร้อมสมมติฐาน</pre></div>
+      <div class="warn">
+        <b>กับดัก 3 อย่างของเดโมนี้ ต้องพลิกเป็นข้อดี</b>
+        <ul style="margin-top:6px">
+          <li><b>PO ใน FlowAccount ราคา 0.00</b> → ถ้า AI ตอบว่า "ราคาตรงกับ PO ผ่าน" คือ false pass ที่ยืนยันความกลัวของเธอพอดี ต้องได้คำตอบว่า <b>ไม่มีข้อมูลให้ตรวจ</b></li>
+          <li><b>PI มีรอยแก้ด้วยปากกา</b> → ใช้เป็นพระเอก: "หน้าที่ AI คือยกธงว่ามีการแก้มือ ไม่ใช่เดาว่าอันไหนจริง"</li>
+          <li><b>PI กับบิลชิปปิ้งอาจคนละ shipment</b> (ตัวอย่างในบรีฟ PI เป็น 1×40HQ แต่บิลชิปปิ้งเป็น 1×20') → เช็คก่อน ถ้าไม่ใช่ชุดเดียวกัน แยกเป็น 2 เดโม</li>
+        </ul>
+      </div>
+      <div class="tip"><b>ห้ามใช้คำว่า "ยอดที่ควรโอน"</b> ใช้ "ยอดที่เอกสารรองรับ + รายการที่ยังไม่มีหลักฐาน" · ภาษีแสดงเป็นช่วง ("ถ้าอากร 0% = X / ถ้า 5% = Y ยังไม่ยืนยันพิกัด")</div>
+    </div>
+  </details>
+
+  <details class="blk" data-s="145" data-e="165">
+    <summary><span class="t">2:25<br>2:45</span><span><span class="h">T4 · สร้างแผนและตาราง</span><span class="m">parse ข้อความคิว 10 ข้อความ + ปฏิทินคอนเทนต์ ต.ค. 30 วัน</span></span></summary>
+    <div class="body">
+      <p>ข้อความลงคิวจากกลุ่ม → ตาราง (จังหวัด เบอร์ รุ่น จำนวน ยอดเก็บ วิธีชำระ นัดส่ง พิกัด) → แบ่งภาค/โซนย่อย</p>
+      <div class="warn"><b>ยังไม่ให้ AI จัดชุดรถในบล็อกนี้</b> เก็บไว้บ่ายและให้ฝ่ายจัดคิวเป็นคนบอกกฎเอง</div>
+      <p>ต่อด้วย content calendar ต.ค. 30 วัน ลง Drive/07 — เป็นของที่เห็นผลเร็วและเธอเอาไปใช้ได้เลย</p>
+    </div>
+  </details>
+
+  <details class="blk" data-s="165" data-e="180">
+    <summary><span class="t">2:45<br>3:00</span><span><span class="h">T5 · กฎ 5 ข้อ + บันทึกลง Project</span><span class="m">ทำให้เธอใช้ต่อได้โดยไม่ต้องจำ</span></span></summary>
+    <div class="body">
+      <ol>
+        <li><b>ห้ามเดา</b> — ปิดท้าย prompt ว่า "ถ้าไม่พบให้บอกว่าไม่พบ ห้ามเติมเอง"</li>
+        <li><b>ให้อ้างอิงเสมอ</b> แล้วเธอสุ่มตรวจ 2-3 จุด</li>
+        <li><b>ตัวเลขเงินอ่านจากข้อความ ไม่ใช่ภาพเบลอ</b></li>
+        <li><b>ไฟล์เงินเดือนอยู่โฟลเดอร์จำกัดสิทธิ์</b> ห้ามส่งเข้ากลุ่ม LINE</li>
+        <li><b>AI ตรวจ ไม่ใช่ AI อนุมัติ</b> — โอนเงินและส่งอีเมล คนกดเสมอ</li>
+      </ol>
+      <div class="she">เธอกด save prompt ทั้ง 3 แพทเทิร์นลง Project instructions เอง</div>
+    </div>
+  </details>
+</section>
+
+<section id="pm">
+  <h2><span class="tag">PM</span>บ่าย 4 ชม. — consult 9 ระบบ</h2>
+
+  <details class="blk" data-s="180" data-e="195">
+    <summary><span class="t">0:00<br>0:15</span><span><span class="h">C0 · วางเกณฑ์</span><span class="m">อธิบายเกณฑ์ 3 ข้อ แล้วเอาผลงานเช้ามาเรียงบนตาราง ทำเลย/dev</span></span></summary>
+    <div class="body"><p>ให้เธอลองใช้เกณฑ์เองกับ 2-3 เรื่องที่ทำเช้านี้ ก่อนเข้าเรื่องใหม่</p></div>
+  </details>
+
+  <details class="blk" data-s="195" data-e="215">
+    <summary><span class="t">0:15<br>0:35</span><span><span class="h">C1 · เดโมที่ล้มไม่ได้</span><span class="m">ค่าใช้จ่าย 6 เดือน + รุ่นขายดี + ราคาขายบน Shopee</span></span></summary>
+    <div class="body">
+      <p>อ่านจาก FlowAccount ล้วน ไม่มีการอ่านรูป ไม่มีดุลพินิจ = เดโมที่เสี่ยงต่ำสุด และเป็นภาษาที่เจ้าของกิจการชอบ ใช้เปิดบ่ายให้ความเชื่อมั่นกลับมาเต็ม</p>
+      <ul><li>เทียบค่าใช้จ่ายรายเดือน หมวดที่โตผิดปกติ</li><li>รุ่นขายดีจากยอดขายจริง</li><li>ราคาขายขั้นต่ำต่อช่องทาง (Shopee หัก 20%)</li></ul>
+    </div>
+  </details>
+
+  <details class="blk keep" data-s="215" data-e="280">
+    <summary><span class="t">0:35<br>1:40</span><span><span class="h">C2 · บล็อกเงิน — ห้ามตัด</span><span class="m">จัดซื้อ + จ่ายเงิน + ค่าคอมตัวแทน</span></span></summary>
+    <div class="body">
+      <p><b>ความเจ็บ (คำเธอ):</b> "4 ส่วน AI ฟ้า พนักงาน supplier ไม่เชื่อมกัน ไม่มีแกนหลักรับข้อมูล" · ยอดไม่ถูกแต่โอน · ไม่มีต้นทุนแต่โอน · มัดจำแล้วจ่าย 100% · ไม่มีบันทึกว่าจ่าย freight หรือยัง</p>
+
+      <h3>ท่าที AP ที่ตกลงไว้ — อ่านจาก FlowAccount ไม่สร้างทะเบียนขนาน</h3>
+      <p>ตรวจแล้วว่า FlowAccount เก็บให้อยู่แล้ว: สมุดซื้อ · สมุดเงินสดจ่าย · บิลค้างจ่ายทุกปี · ใบรับสินค้า · และมีช่อง reference สำหรับเลข PO</p>
+      <div class="tip"><b>คำถาม leverage สูงสุดของวัน (ถามสำนักงานบัญชี ไม่ใช่ถามคุณฟ้า):</b> ตอนนี้คีย์บิล supplier ครบทุกใบไหม ช่อง reference ใส่อะไร ค่า freight กับค่าชิปปิ้งแยกเอกสารไหม มัดจำบันทึกยังไง</div>
+      <ul>
+        <li><b>ถ้าคีย์ครบ</b> → ตรวจจ่ายซ้ำได้เกือบหมดวันนี้ เหลือแค่ตกลงว่าใส่ <code>เลข invoice/เลข PO</code> ในช่อง reference = <b>ไม่มีใครต้องคีย์เพิ่ม</b> และนี่ลดขอบเขตงาน dev ลงจริง</li>
+        <li><b>ถ้าคีย์ไม่ครบ</b> → 1 โฟลเดอร์ Drive ต่อรอบจ่าย วางรูปบิล+สลิป ตั้งชื่อไฟล์ <code>วันที่_supplier_invoiceno_ประเภท_ยอด</code> แล้วให้ AI อ่านชื่อไฟล์เป็นทะเบียน</li>
+        <li><b>ถ้าสุดท้ายต้องให้บัญชีคีย์เพิ่มจริง</b> → ตั้งราคาแล้วให้คุณฟ้าตัดสินว่าจะจ่าย ห้ามสมมติว่าได้แรงงานฟรีจากบริษัทอื่น</li>
+      </ul>
+
+      <h3>จัดซื้อ — StockPlan เป็นการอัปเกรด ไม่ใช่คำตัดสิน</h3>
+      <p>หยิบ 3 แถวที่เธอจำได้ (สั่งแล้วรอผลิต / กำลังมา ETA / มีรุ่นทดแทน) เทียบกับช่องสถานะข้อความอิสระเดิม แล้วพูดว่า <b>"เพิ่ม 6 คอลัมน์นี้ในชีตพี่ วันนี้ AI ก็ตอบถูกขึ้นทันที"</b></p>
+      <div class="warn">ห้ามพูดทำนอง "ของที่พี่ใช้อยู่เชื่อไม่ได้" — เธอเป็นคนสร้าง StockPlan นั้นเอง · ถ้าเวลาไม่พอ ยกเป็นการบ้าน 1 สัปดาห์</div>
+      <p><b>ทะเบียน PO ใช้แค่ 3 สถานะ</b> (ไม่ใช่ 12): สั่งแล้ว / ผลิตเสร็จยังไม่ปล่อย / กำลังมา + ETA — พอดีกับที่ต้องใช้ตัดสินใจสั่งซื้อ</p>
+
+      <h3>ค่าคอมตัวแทน — บาทต่อชั่วโมงสูงสุดของวัน</h3>
+      <p>3 ราย ~13 แถว/เดือน ข้อมูลครบอยู่แล้ว และรั่วจริงข้ามเดือนเพราะ credit term · ตรวจ 3 ข้อ: ทุนตรงกับต้นทุนจริง / มีใบเสร็จและรับชำระแล้ว / เลข BL เคยจ่ายคอมไปแล้วหรือยัง</p>
+
+      <div class="tip"><b>ของแถมที่หา ROI ให้ตัวเอง:</b> เทียบจำนวนใน PI กับหลักฐานรับของ 2-3 shipment ล่าสุด ถ้าเจอของขาดเคสเดียว ก็ได้ตัวเลข ROI โดยไม่ต้องขอประมาณการจากเธอ</div>
+      <div class="warn"><b>อย่าสัญญา "กันซ้ำ 100%" กับสะพาน</b> — แยกคำให้ชัด: สะพาน + AI = "ลดได้ทันที" · ระบบที่พัฒนา = "ล็อกได้จริง"</div>
+    </div>
+  </details>
+
+  <details class="blk" data-s="280" data-e="295">
+    <summary><span class="t">1:40<br>1:55</span><span><span class="h">พัก</span><span class="m">เช็คว่า export แชทเสร็จหรือยัง</span></span></summary>
+    <div class="body"><p>ถ้าเสร็จ เอาไว้รัน chat-audit ตอนปิดเป็นของแถม</p></div>
+  </details>
+
+  <details class="blk keep" data-s="295" data-e="335">
+    <summary><span class="t">1:55<br>2:35</span><span><span class="h">C3 · คิวส่งของ — ห้ามตัด</span><span class="m">ถอดกฎจากฝ่ายจัดคิว ไม่ให้ AI เสนอแผนรถ</span></span></summary>
+    <div class="body">
+      <p><b>ตอบคำถามในบรีฟตรง ๆ ตั้งแต่ต้น: แยกระบบคิวจาก FlowAccount</b> — FlowAccount ยังออกเอกสาร คิวอยู่ระบบเรา แล้วระบบสร้างเอกสารให้ คีย์ครั้งเดียว = ลดคีย์ผิด</p>
+      <h3>วิธีทำบล็อกนี้</h3>
+      <ol>
+        <li>ถามก่อนว่า <b>เครื่องมือจัดเส้นทางที่ใช้อยู่คืออะไร</b> (ในบรีฟมีภาพ round trip 1,192 กม.) — เสนอของที่แย่กว่าที่เขามีอยู่ = ดูไม่ได้ทำการบ้าน</li>
+        <li>วางออเดอร์จริงโซนเหนือ 9 รายการบนโต๊ะ แล้วถามฝ่ายจัดคิวว่า <b>"คุณจัดยังไง เพราะอะไร"</b> จดกฎสด</li>
+        <li>โชว์ผล parse ข้อความ → ตาราง → แบ่งภาค (ตรวจทานกับตารางคิวจริงของเขา)</li>
+      </ol>
+      <div class="warn"><b>ห้ามให้ AI เสนอแผนจัดรถในห้อง</b> — ความจุรถ ขนาดตู้ต่อรุ่น กติกาเต็มคัน ยังไม่ยืนยัน เสนอแผนผิดต่อหน้าคนที่บอกว่า "ความยากคือจัดรถ" คือวิธีเสียคนที่ต้านหนักที่สุดใน 30 วินาที</div>
+      <div class="tip"><b>DoD ต้องเป็นของเขา:</b> ให้จดสมุดขนานต่อได้ 2-4 สัปดาห์ แล้ว<b>เขา</b>เป็นคนประกาศเลิกเอง — สมุดคือสิ่งเดียวที่เขาเชื่อ และความไม่เชื่อ report นั้นมีเหตุผล (แอดมินคีย์ผิดจริง)</div>
+      <ul>
+        <li><b>สะพาน:</b> template ข้อความมาตรฐาน 1 แบบ + รหัสรุ่นจาก Master · แอดมินก๊อปข้อความของวันให้ AI สรุปคิว 14:00</li>
+        <li><b>dev (P2):</b> ฟอร์มลงคิวบนมือถือที่เลือกรุ่น/สีจาก dropdown (ปิดเคสคีย์ผิดถาวร) · bot อ่านกลุ่ม · หน้าจัดคิว · ใบงานให้คนขับ · ออกเอกสาร FlowAccount จากหน้าจัดคิว</li>
+        <li><b>ต้องบอก:</b> เส้นทางพิมพ์ข้อความในกลุ่ม<b>อยู่ถาวร</b> ไม่ใช่ของชั่วคราว และการ์ดแจ้งข้อผิดพลาด<b>ส่ง DM ห้ามประจานในกลุ่ม</b></li>
+        <li><b>PDPA:</b> ใบงานมีเบอร์ลูกค้าและยอดเก็บเงิน ถ้าโพสต์ในกลุ่มขนส่งทุกคนเห็นหมด ต้องตกลงขอบเขตวันนี้</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="blk" data-s="335" data-e="355">
+    <summary><span class="t">2:35<br>2:55</span><span><span class="h">C4 · HR + รถ 11 คัน</span><span class="m">ต่อจากเช้า สั้น ๆ</span></span></summary>
+    <div class="body">
+      <p><b>HR — คงรูปถ่ายใบบันทึกไว้</b> ตั้งกลุ่ม LINE "ส่งวันทำงาน" ปักหมุด template แล้วให้ AI อ่านรูปรวมเป็นตารางเดียว</p>
+      <div class="warn">อย่าเสนอ Google Form ให้หัวหน้าคลัง/ขนส่งกรอกเอง — เขาส่งรูปอยู่ทุกเดือน เปลี่ยนพฤติกรรมโดยไม่มีคนตามจะได้ไม่ครบ แล้วคุณฟ้าต้องตามเหมือนเดิม บวกรวม 2 ฟอร์แมต = งานเพิ่ม<br><b>เปลี่ยนแค่ปลายทาง ไม่เปลี่ยนพฤติกรรมคน</b></div>
+      <p><b>รถ</b> — ชีตทะเบียน 11 แถว + ปฏิทิน<b>กลาง</b>ที่ธุรการเป็นเจ้าของ (ไม่ใช่ปฏิทินคุณฟ้า อย่าเพิ่มเสียงเตือนให้คนที่ล้นอยู่แล้ว)</p>
+    </div>
+  </details>
+
+  <details class="blk" data-s="355" data-e="370">
+    <summary><span class="t">2:55<br>3:10</span><span><span class="h">ให้เธอกรอกตาราง ทำเลย/dev เอง</span><span class="m">เธอเป็นคนตัด ต้นเป็นคนถาม</span></span></summary>
+    <div class="body"><p>ส่งตาราง A4 หรือเปิดหน้า review ให้เธอทำเครื่องหมายเอง — สิ่งที่เธอตัดเอง เธอจะไม่กลับมาขอทีหลัง</p></div>
+  </details>
+
+  <details class="blk keep" data-s="370" data-e="410">
+    <summary><span class="t">3:10<br>3:50</span><span><span class="h">C5 · ปิด — hard stop</span><span class="m">เริ่มตรงเวลาไม่ว่าค้างอยู่ตรงไหน</span></span></summary>
+    <div class="body"><p>ดูรายละเอียดที่หัวข้อ <a href="#close">ปิดการประชุม</a> ด้านล่าง</p></div>
+  </details>
+</section>
+
+<section id="tab">
+  <h2><span class="tag">02</span>ตาราง ทำเลย / สะพาน / dev</h2>
+  <div class="tw"><table>
+    <thead><tr><th>ส่วนงาน</th><th><span class="pill do">ทำเลยวันนี้</span></th><th><span class="pill br">สะพานสัปดาห์นี้</span></th><th><span class="pill dv">dev phase</span></th></tr></thead>
+    <tbody>
+      <tr><td class="w">ทำงานได้ทุกที่</td><td>Drive + Project + มือถือ</td><td>โครงโฟลเดอร์ 8 ชั้น</td><td>LINE bot · เชื่อม AI ตัวอื่น</td></tr>
+      <tr><td class="w">ค่าใช้จ่าย/ต้นทุน/ราคา</td><td>trend 6 เดือน · รุ่นขายดี · ราคา Shopee</td><td>ทำรายเดือนเอง</td><td>ต้นทุนนำเข้าคำนวณอัตโนมัติ</td></tr>
+      <tr><td class="w">จ่ายเงิน</td><td>ตรวจบิล 6 ข้อ · 3 สถานะ</td><td><b>อ่านจาก FlowAccount + ใส่เลข PO/invoice ในช่อง reference</b></td><td>ล็อกจ่ายซ้ำ · อนุมัติจากมือถือ · ปิดลูปของเข้า</td></tr>
+      <tr><td class="w">จัดซื้อ/สต๊อก</td><td>StockPlan + 6 คอลัมน์</td><td>ทะเบียน PO 3 สถานะ · Product Master</td><td>ฐานข้อมูล PO/ขนส่ง · ร่าง PO · อ่าน PI · เตือน ETA</td></tr>
+      <tr><td class="w">ค่าคอมตัวแทน</td><td>ตรวจ 3 ข้อ เดือนล่าสุด</td><td>ทะเบียน BL ที่จ่ายคอมแล้ว</td><td>ล็อก BL ซ้ำ · ตัวแทนวางบิลทาง LINE</td></tr>
+      <tr><td class="w">HR</td><td>ตรวจเงินเดือน (มือเธอ)</td><td>กลุ่ม LINE ส่งรูปใบบันทึก + AI รวมตาราง</td><td>ฟอร์มมือถือ + bot ตามคนที่ยังไม่ส่ง</td></tr>
+      <tr><td class="w">คิวส่งของ</td><td>parse → ตาราง → แบ่งภาค</td><td>template มาตรฐาน · สรุปคิว 14:00</td><td>ฟอร์มลงคิว · bot · หน้าจัดคิว · ใบงานคนขับ</td></tr>
+      <tr><td class="w">รถ 11 คัน</td><td>ชีตทะเบียน + ปฏิทินกลาง</td><td>เก็บกรมธรรม์ใน Drive</td><td>เตือนผ่าน LINE · ประวัติซ่อม · จับรายการผิดปกติ</td></tr>
+      <tr><td class="w">การตลาด</td><td>ปฏิทิน ต.ค. 30 วัน</td><td>ทำเองทุกเดือน (ระบุชื่อคนรัน)</td><td>ไม่มี</td></tr>
+      <tr><td class="w">แชทแอดมิน</td><td>ตรวจคุณภาพ ถ้า export ทัน</td><td>export แชท · เขียนคลังความรู้/SOP</td><td>ต่อ Facebook API · ผู้ช่วยตอบแชท</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="q">
+  <h2><span class="tag">03</span>คำถามที่ต้องได้คำตอบ</h2>
+  <div class="chk" id="chk-q">
+    <div class="prog" id="qprog">0 / 0</div>
+    <h3>3 คำถาม gate — ไม่ครบ อย่าเสนอราคาเฟสถัดไปวันนี้</h3>
+    <div class="gate">
+      <label><input type="checkbox" id="q1"><span><b>ปริมาณธุรกรรมต่อเดือน</b> — คิว/วัน · PO+shipment/เดือน · บิล supplier/เดือน <i>(ถ้า PO เดือนละ 5-6 ใบ ระบบใหญ่ไม่คุ้ม ต้องบอกตรง ๆ)</i></span></label>
+      <label><input type="checkbox" id="q2"><span><b>ใครอนุมัติงบนอกจากคุณฟ้า</b> และวงเงินที่เธออนุมัติเองได้</span></label>
+      <label><input type="checkbox" id="q3"><span><b>เวลาที่คุณฟ้าให้โปรเจกต์นี้ได้ต่อสัปดาห์</b> <i>(ถ้า 2 ชม./สัปดาห์ DoD 2 สัปดาห์คือเรื่องแต่ง)</i></span></label>
+    </div>
+    <h3>จัดซื้อ / จ่ายเงิน</h3>
+    <label><input type="checkbox" id="q4"><span>สำนักงานบัญชีคีย์บิล supplier ครบไหม ช่อง reference ใส่อะไร freight/ชิปปิ้งแยกเอกสารไหม มัดจำบันทึกยังไง</span></label>
+    <label><input type="checkbox" id="q5"><span>FlowAccount แพ็กเกจไหน เปิด API ได้ไหม</span></label>
+    <label><input type="checkbox" id="q6"><span>ใครออก PO และเป็นเจ้าของสถานะ · supplier กี่ราย เงื่อนไขต่างกันยังไง</span></label>
+    <label><input type="checkbox" id="q7"><span>อากรขาเข้าจริงของตู้แช่ (พิกัด 84.18) ใช้ FTA จีน-อาเซียนไหม — ให้ถามชิปปิ้ง</span></label>
+    <label><input type="checkbox" id="q8"><span>ขอเคสจ่ายซ้ำหรือจ่ายเกินจริง 1-2 เคสพร้อมเอกสาร</span></label>
+    <label><input type="checkbox" id="q9"><span>ใครมีอำนาจโอนเงินจริง ถือ token ธนาคาร มีวงเงินไหม</span></label>
+    <h3>คิวส่งของ</h3>
+    <label><input type="checkbox" id="q10"><span>ความจุรถต่อคัน คิดเป็นหน่วยอะไร และ "เต็มคัน" นับยังไง</span></label>
+    <label><input type="checkbox" id="q11"><span>ขนาดตู้ (กว้าง × ลึก × สูง) ต่อรุ่น มีในเอกสารสินค้าไหม</span></label>
+    <label><input type="checkbox" id="q12"><span>ใช้รถกี่คันในการส่งของ จาก 11 คัน</span></label>
+    <label><input type="checkbox" id="q13"><span>เครื่องมือจัดเส้นทางที่ใช้อยู่คืออะไร แพ็กเกจไหน</span></label>
+    <label><input type="checkbox" id="q14"><span>ฝ่ายจัดคิว 2 คนคือใคร คุยด้วยได้ไหมวันนี้</span></label>
+    <label><input type="checkbox" id="q15"><span>ใบงานที่มีเบอร์ลูกค้าและยอดเก็บเงิน โพสต์ในกลุ่มขนส่งได้ไหม</span></label>
+    <h3>HR</h3>
+    <label><input type="checkbox" id="q16"><span>HR outsource ส่งไฟล์ format เดิมทุกเดือนไหม · ไฟล์โอนธนาคารเป็นแบบไหน</span></label>
+    <label><input type="checkbox" id="q17"><span>ใครคือ 4-5 คนที่ต้องส่งข้อมูลวันทำงานให้คุณฟ้า · เรทรายวันและกติกา OT</span></label>
+    <h3>ตัวแทน / ขาย / สต๊อก</h3>
+    <label><input type="checkbox" id="q18"><span>ราคาส่งและโปรของตัวแทนแต่ละราย เป็นเอกสารไหม · credit term กี่วัน</span></label>
+    <label><input type="checkbox" id="q19"><span>Price list + เพดานส่วนลดต่อรุ่น/ต่อคนขาย มีเอกสารไหม · statement export CSV ได้ไหม</span></label>
+    <label><input type="checkbox" id="q20"><span>สต๊อกจริงเชื่อได้แค่ไหน นับครั้งสุดท้ายเมื่อไหร่ ต่างจากระบบกี่ %</span></label>
+    <h3>คน / องค์กร</h3>
+    <label><input type="checkbox" id="q21"><span>ในทีม ใครที่คุณฟ้าคิดว่าจะต้านมากที่สุด</span></label>
+    <label><input type="checkbox" id="q22"><span>มี IT หรือคนดูแลระบบไหม ใครดูแลต่อหลังส่งมอบ</span></label>
+    <label><input type="checkbox" id="q23"><span>เคยจ้างทำระบบหรือ ERP มาก่อนไหม เกิดอะไรขึ้น</span></label>
+    <label><input type="checkbox" id="q24"><span>ถ้าปีหน้าทุกอย่างนี้ทำงานได้ อะไรที่คุณฟ้าจะเลิกทำเอง</span></label>
+  </div>
+</section>
+
+<section id="close">
+  <h2><span class="tag">04</span>ปิดการประชุม — 40 นาที</h2>
+
+  <h3>1 · รายการส่งมอบวันนี้ (เงื่อนไขเก็บงวด 2) — อ่านทีละข้อให้เธอรับทราบ</h3>
+  <div class="chk" id="chk-d">
+    <label><input type="checkbox" id="d1"><span>Drive + Claude Project ใช้ได้จากทุกเครื่องและมือถือ (ทดสอบแล้วต่อหน้า)</span></label>
+    <label><input type="checkbox" id="d2"><span>3 แพทเทิร์น prompt + กฎ 5 ข้อ บันทึกอยู่ใน Project ของเธอ</span></label>
+    <label><input type="checkbox" id="d3"><span>เดโมรันจริงกับไฟล์ของเธอ: ตรวจเงินเดือน · ตรวจบิลก่อนโอน · parse คิว · ค่าใช้จ่าย 6 เดือน · ค่าคอมตัวแทน</span></label>
+    <label><input type="checkbox" id="d4"><span>ปฏิทินคอนเทนต์ ต.ค. 30 วัน ลง Drive แล้ว</span></label>
+    <label><input type="checkbox" id="d5"><span>Master 3 ชีต + template ลงคิว + ทะเบียน PO/BL ส่งมอบแล้ว</span></label>
+    <label><input type="checkbox" id="d6"><span>ตาราง ทำเลย/dev ที่เธอทำเครื่องหมายเอง</span></label>
+    <label><input type="checkbox" id="d7"><span><b>สรุปข้อตกลง + การบ้าน ส่งเข้า LINE ก่อนออกจากห้อง</b></span></label>
+  </div>
+
+  <h3>2 · DoD เฟสถัดไป — ผูกกับเหตุการณ์ ไม่ใช่วันที่</h3>
+  <div class="warn"><b>26 ก.ย. 2569 ตรงวันเสาร์</b> และรอบเงินเดือนขึ้นกับปฏิทิน HR outsource ด้วย → เขียนว่า <b>"รอบถัดไปที่ HR ส่งไฟล์มา เธอตรวจเองจากมือถือหรือเครื่องอื่น"</b> ไม่ใช่ผูกวันที่</div>
+  <ul>
+    <li>รอบถัดไปที่ HR ส่งไฟล์ → เธอตรวจเองจากเครื่องอื่น</li>
+    <li>รอบจ่าย supplier ถัดไป → ผ่านการตรวจ 6 ข้อ ไม่มีรายการจ่ายซ้ำ</li>
+    <li><b>ข้อผูกพันสองทาง:</b> "วัด DoD ได้เมื่อได้รับข้อมูล X Y Z ภายในวันที่ตกลง ถ้าช้า วันส่งมอบเลื่อนตามที่ช้า"</li>
+  </ul>
+
+  <h3>3 · เสนอเฟสถัดไป (ไม่กดดัน งานวันนี้จบในตัวแล้ว)</h3>
+  <ul>
+    <li><b>เสนอเป็นงานแรก: ตรวจย้อนหลังแบบมีค่าจ้าง</b> — ตรวจบิล supplier / การจ่ายเงิน / BL ย้อนหลัง 6-12 เดือน หาจ่ายซ้ำ จ่ายเกิน มัดจำที่ไม่ถูกหัก ของเข้าไม่ครบ · เป็นงานที่ทำได้เร็วด้วยเครื่องมือวันนี้ และ<b>ได้ตัวเลขบาทที่ใช้ตั้งราคาเฟสถัดไปให้ตัวเอง</b> แทนที่จะขอประมาณการจากเธอ</li>
+    <li>ราคาเฟสถัดไปเสนอหลังรู้เลขจากการตรวจย้อนหลัง + ปริมาณธุรกรรม</li>
+    <li><b>บอกค่าใช้จ่ายรายเดือนที่จะเป็นของเธอตั้งแต่วันนี้</b>: ค่า AI + ฐานข้อมูล + โฮสต์ + โควตาส่งข้อความ LINE + แพ็กเกจ FlowAccount ที่เปิด API — ค่าใช้จ่ายที่โผล่เดือนที่ 2 คือเหตุการณ์ที่กินความเชื่อใจ</li>
+    <li>คุยเรื่องใครดูแลต่อหลังส่งมอบ และค่าดูแลรายเดือน</li>
+  </ul>
+
+  <h3>4 · เอกสารเวอร์ชันลูกค้า</h3>
+  <p>ที่ให้เธอวันนี้มี: รายการความต้องการ 60 ข้อ · กรอบ 4 ชั้น · roadmap · DoD<br><b>ไม่ให้:</b> โครงสร้างฐานข้อมูล · รายการ tool ของ API · สเปก LINE bot — นั่นคือแบบก่อสร้างที่ dev คนอื่นเอาไปทำตามได้</p>
+</section>
+
+<div class="foot">
+  เช็คลิสต์และการจับเวลาบันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น · เอกสารเต็ม: <code>docs/ai-transformation/</code> — REQUIREMENTS.md · SOLUTION-ARCHITECTURE.md · toolkit/
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var K='kc-playbook-v1', st={start:null,chk:{}};
+try{var s=localStorage.getItem(K); if(s){var o=JSON.parse(s); st.start=o.start||null; st.chk=o.chk||{};}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},1800);}
+
+// checkboxes
+var boxes=document.querySelectorAll('.chk input[type=checkbox]');
+boxes.forEach(function(b){
+  if(st.chk[b.id])b.checked=true;
+  b.addEventListener('change',function(){st.chk[b.id]=b.checked;save();prog();});
+});
+function prog(){
+  var q=document.querySelectorAll('#chk-q input'),n=0;
+  q.forEach(function(b){if(b.checked)n++;});
+  var el=document.getElementById('qprog'); if(el)el.textContent='ตอบแล้ว '+n+' / '+q.length+' ข้อ';
+}
+prog();
+
+// copy prompt
+document.querySelectorAll('[data-cp]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-cp')); if(!el)return;
+    var txt=el.textContent;
+    var done=false;
+    try{if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('ก๊อปแล้ว');});done=true;}}catch(e){}
+    if(!done){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('ก๊อปแล้ว');}catch(e){}ta.remove();}
+  });
+});
+
+// timer
+var blocks=Array.prototype.slice.call(document.querySelectorAll('.blk[data-s]'));
+var btn=document.getElementById('startbtn'), clock=document.getElementById('clock'), nowblk=document.getElementById('nowblk');
+function fmt(m){var h=Math.floor(m/60),mm=m%60;return h+':'+(mm<10?'0':'')+mm;}
+function tick(){
+  if(!st.start){clock.textContent='--:--';return;}
+  var mins=Math.floor((Date.now()-st.start)/60000);
+  clock.textContent=fmt(mins);
+  var cur=null;
+  blocks.forEach(function(b){
+    var s=+b.getAttribute('data-s'), e=+b.getAttribute('data-e');
+    var on=mins>=s&&mins<e;
+    b.classList.toggle('on',on);
+    if(on)cur=b;
+  });
+  if(cur){
+    var h=cur.querySelector('.h').textContent;
+    var e=+cur.getAttribute('data-e');
+    nowblk.innerHTML='ตอนนี้: <b>'+h+'</b> · เหลือ '+(e-mins)+' นาที';
+    if(!cur.open){blocks.forEach(function(b){if(b!==cur)b.open=false;});cur.open=true;}
+  }else if(mins>=410){nowblk.innerHTML='<b>เลยเวลาปิดแล้ว</b> — สรุปและส่ง LINE';}
+  else{nowblk.innerHTML='ยังไม่ถึงบล็อกแรก';}
+}
+function setBtn(){btn.textContent=st.start?'รีเซ็ตเวลา':'เริ่มจับเวลา';btn.classList.toggle('go',!st.start);}
+btn.addEventListener('click',function(){
+  if(st.start){if(!confirm('รีเซ็ตนาฬิกา?'))return;st.start=null;blocks.forEach(function(b){b.classList.remove('on');});}
+  else{st.start=Date.now();}
+  save();setBtn();tick();
+});
+setBtn();tick();setInterval(tick,20000);
+
+// jump highlight
+var links=document.querySelectorAll('#jump a');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('cur',l.getAttribute('href')==='#'+e.target.id);});}});
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+}
+})();
+</script>

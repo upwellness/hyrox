@@ -1,0 +1,374 @@
+<title>KingCool AI Deck</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF2F3; --card:#FFFFFF; --card-2:#E4EBEC; --ink:#0F1618; --ink-mid:#465257; --ink-lo:#78868B;
+  --line:#D2DBDD; --line-2:#B7C3C6;
+  --accent:#00654C; --accent-ink:#FFFFFF; --accent-soft:#D8EDE6;
+  --do:#00654C; --do-soft:#D8EDE6; --bridge:#8A5A00; --bridge-soft:#FAEED2;
+  --dev:#3F4EA8; --dev-soft:#E2E6FA; --stop:#A81F1F; --stop-soft:#FAE2E2;
+  --quote:#B4400F; --quote-soft:#FBE6DB;
+  --shadow:0 1px 2px rgba(15,22,24,.05),0 12px 30px -18px rgba(15,22,24,.35);
+  --fd:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1113; --card:#141C1F; --card-2:#1D272A; --ink:#E6EDEE; --ink-mid:#A2B0B4; --ink-lo:#7A888C;
+  --line:#263034; --line-2:#374448;
+  --accent:#4FCFA8; --accent-ink:#0B1113; --accent-soft:#12302A;
+  --do:#4FCFA8; --do-soft:#12302A; --bridge:#E8B65A; --bridge-soft:#3A2E12;
+  --dev:#9AA6F5; --dev-soft:#1F2547; --stop:#F08A82; --stop-soft:#3A1A19;
+  --quote:#F0894F; --quote-soft:#3A2013;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1113; --card:#141C1F; --card-2:#1D272A; --ink:#E6EDEE; --ink-mid:#A2B0B4; --ink-lo:#7A888C;
+  --line:#263034; --line-2:#374448;
+  --accent:#4FCFA8; --accent-ink:#0B1113; --accent-soft:#12302A;
+  --do:#4FCFA8; --do-soft:#12302A; --bridge:#E8B65A; --bridge-soft:#3A2E12;
+  --dev:#9AA6F5; --dev-soft:#1F2547; --stop:#F08A82; --stop-soft:#3A1A19;
+  --quote:#F0894F; --quote-soft:#3A2013;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fd);line-height:1.55;overflow:hidden}
+.deck{height:100%;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.slide{display:none;min-height:100%;padding:28px 16px 20px;max-width:960px;margin:0 auto;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+h1{font-size:clamp(1.5rem,1.1rem + 2.4vw,2.6rem);font-weight:700;line-height:1.22;margin:0 0 .35em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.2rem,1rem + 1.4vw,1.85rem);font-weight:700;line-height:1.26;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:clamp(.95rem,.9rem + .4vw,1.1rem);font-weight:600;margin:0 0 .35em}
+p{margin:0 0 .7em;font-size:clamp(.94rem,.9rem + .3vw,1.08rem);color:var(--ink-mid)}
+.eyebrow{font-family:var(--fm);font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+ul{margin:.3em 0 .8em;padding-left:1.2em}
+li{margin:.3em 0;font-size:clamp(.92rem,.88rem + .3vw,1.05rem)}
+b{color:var(--ink)}
+code{font-family:var(--fm);font-size:.86em;background:var(--card-2);padding:.1em .38em;border-radius:5px}
+/* quote */
+.quote{border-left:5px solid var(--quote);background:var(--quote-soft);border-radius:0 14px 14px 0;padding:16px 20px;margin:10px 0 16px}
+.quote p{font-size:clamp(1rem,.95rem + .6vw,1.3rem);color:var(--ink);margin:0 0 .4em;font-weight:500}
+.quote p:last-child{margin-bottom:0}
+.quote .src{font-size:.8rem;color:var(--ink-lo);font-family:var(--fm)}
+/* cards */
+.grid{display:grid;gap:12px;margin:8px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.card .k{font-family:var(--fm);font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--ink-lo);margin-bottom:5px}
+.card h3{margin-bottom:4px}
+.card p{font-size:.9rem;margin:0}
+.card.top{border-top:5px solid var(--accent)}
+.card.A{border-top-color:var(--do)} .card.B{border-top-color:var(--dev)} .card.C{border-top-color:var(--bridge)} .card.D{border-top-color:var(--quote)}
+.big{font-family:var(--fm);font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);font-weight:600;color:var(--accent);line-height:1.1}
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);font-family:var(--fm);font-weight:600;font-size:.9rem;color:var(--accent-ink);background:var(--accent);border-radius:9px;height:30px;display:grid;place-items:center}
+.steps .a{grid-column:2;font-size:.88rem;color:var(--ink-mid);margin-top:2px}
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:540px}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--card-2);font-size:.75rem;font-weight:600;color:var(--ink-mid);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.w{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.pill.do{background:var(--do-soft);color:var(--do)} .pill.br{background:var(--bridge-soft);color:var(--bridge)}
+.pill.dv{background:var(--dev-soft);color:var(--dev)} .pill.no{background:var(--card-2);color:var(--ink-lo)}
+.lv{font-family:var(--fm);font-size:.76rem;font-weight:600}
+/* flow */
+.flow{display:grid;gap:8px;margin:10px 0}
+.flow .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flow .b{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink-lo);border-radius:10px;padding:10px 12px;font-size:.85rem;color:var(--ink-mid)}
+.flow .b b{display:block;font-size:.92rem;color:var(--ink);margin-bottom:2px}
+.flow .b.A{border-left-color:var(--do)} .flow .b.B{border-left-color:var(--dev)} .flow .b.C{border-left-color:var(--bridge)} .flow .b.D{border-left-color:var(--quote)}
+.flow .ar{text-align:center;color:var(--ink-lo);font-size:.78rem;letter-spacing:.2em}
+.note{background:var(--stop-soft);border-left:4px solid var(--stop);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.9rem;margin:10px 0}
+.ok{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.9rem;margin:10px 0}
+/* nav */
+.nav{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 8px);border-top:1px solid var(--line);background:var(--card)}
+.nav .bar{flex:1;height:4px;background:var(--card-2);border-radius:2px;overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .2s}
+.nav button{font:inherit;font-family:var(--fm);font-size:.82rem;font-weight:600;padding:6px 13px;border-radius:8px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav .n{font-family:var(--fm);font-size:.8rem;color:var(--ink-lo);min-width:52px;text-align:center}
+@media (max-width:560px){.slide{padding:20px 16px 14px}}
+</style>
+
+<div class="deck">
+<div class="stage" id="stage">
+
+<section class="slide on">
+  <div class="eyebrow">สยามมิตรภาพ · KingCool</div>
+  <h1>ทำให้งานที่อยู่ในหัวคุณฟ้าคนเดียว<br>เดินได้เองทั้งระบบ</h1>
+  <p>สรุปจากบรีฟ 7 ส่วนงาน · แยกให้ชัดว่าอะไรทำได้เลยวันนี้ อะไรต้องพัฒนาระบบ</p>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="k">ส่วนงาน</div><div class="big">9</div><p>ระบบที่บรีฟครอบคลุม</p></div>
+    <div class="card"><div class="k">ความต้องการ</div><div class="big">60</div><p>ข้อที่ถอดจากบรีฟ</p></div>
+    <div class="card"><div class="k">เริ่มได้วันนี้</div><div class="big">ครึ่งหนึ่ง</div><p>โดยไม่ต้องรอระบบ</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ต้นตอ</div>
+  <h2>ปัญหาทั้ง 9 เรื่อง มีต้นตอเดียวกัน<br>และคุณฟ้าเขียนไว้เองในบรีฟ</h2>
+  <div class="quote">
+    <p>"4 ส่วนนี้ต่างกันต่างทำงาน ข้อมูลไม่เชื่อมถึงกัน <b>ไม่มีแกนหลักสำหรับรับข้อมูล</b> พยายามตั้งหลักหลายทีแล้ว พอทำไปเรื่อย ๆ ก็ไม่ตรงกันอีกแล้ว"</p>
+    <div class="src">— ชีตจัดซื้อ</div>
+  </div>
+  <div class="quote">
+    <p>"ตอนนี้คือต้องทำที่เครื่องนี้เครื่องเดียว <b>พอไปทำงานที่อื่นก็ทำงานนี้ต่อไม่ได้</b>"</p>
+    <div class="src">— ชีตสิ่งที่ต้องการ</div>
+  </div>
+  <p>งานอยู่ในไฟล์ แชท และอีเมลที่คนละคนถือ — AI ตรวจได้แค่รอบนี้ แต่กันซ้ำข้ามเดือนข้ามฝ่ายไม่ได้</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ผลที่ตามมา</div>
+  <h2>พอไม่มีแกนกลาง ความผิดพลาดเดิมก็วนซ้ำทุกเดือน</h2>
+  <div class="grid g2">
+    <div class="card"><h3>จ่ายเงิน</h3><p>ยอดไม่ถูกแต่ยังโอน · ไม่มีต้นทุนในรายการก็ยังโอน · มัดจำแล้วแต่จ่าย 100% · ไม่มีบันทึกว่าจ่ายค่าขนส่งหรือยัง</p></div>
+    <div class="card"><h3>จัดซื้อ</h3><p>ต่ำกว่า min ไม่ได้แปลว่าต้องสั่ง ต้องรู้ว่าสั่งไปแล้วยัง ผลิตเสร็จยัง ของกำลังมาถึงวันไหน รุ่นทดแทนหมดหรือยัง</p></div>
+    <div class="card"><h3>คิวส่งของ</h3><p>แอดมินคีย์ผิดก็ส่งผิด ฝ่ายจัดคิวเลยไม่เชื่อรายงาน ต้องจดสมุดมือซ้ำอีกเล่ม</p></div>
+    <div class="card"><h3>ตัวแทน</h3><p>วางบิลซ้ำข้ามเดือนเพราะติดเครดิตเทอม ต้องไล่เช็คเองทุกใบว่าเคยเบิกไปแล้วหรือยัง</p></div>
+  </div>
+  <div class="note">ทุกข้อข้างบนไม่ใช่ปัญหาว่า AI เก่งไม่พอ แต่เป็นปัญหาว่า <b>ไม่มีที่ให้ AI ดูว่าเคยทำอะไรไปแล้วบ้าง</b></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">วิธีแก้</div>
+  <h2>แก้ด้วย 4 ชั้น ไม่ใช่ทำทีเดียวทั้งหมด</h2>
+  <div class="grid g4">
+    <div class="card top A"><div class="k">ชั้น A</div><h3>AI ทำกับไฟล์เดิม</h3><p>ตรวจ ร่าง วิเคราะห์ จากไฟล์ที่มีอยู่แล้ว เริ่มได้ทันที ไม่ต้องรออะไร</p></div>
+    <div class="card top B"><div class="k">ชั้น B</div><h3>ฐานข้อมูลกลาง</h3><p>สมุดเล่มเดียวที่ทุกฝ่ายเขียน ล็อกไม่ให้ซ้ำได้จริง</p></div>
+    <div class="card top C"><div class="k">ชั้น C</div><h3>LINE</h3><p>หน้าจอมือถือของสมุดเล่มนั้น กรอก แจ้งเตือน อนุมัติ</p></div>
+    <div class="card top D"><div class="k">ชั้น D</div><h3>ให้ AI ตัวอื่นเรียกได้</h3><p>ถามและสั่งงานจากแชท AI ตัวไหนก็ได้ หรือให้ระบบอัตโนมัติเรียก</p></div>
+  </div>
+  <div class="ok">FlowAccount ยังเป็นระบบเอกสารและบัญชีเหมือนเดิม เราไม่ทำซ้ำ — สิ่งที่เพิ่มคือ <b>สถานะ เงินที่จ่ายจริง และคิว</b></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">เกณฑ์ตัดสิน</div>
+  <h2>ถามแค่ 3 ข้อ ก็รู้ว่าเรื่องไหนทำเลย เรื่องไหนต้องพัฒนา</h2>
+  <ol class="steps">
+    <li><span><b>ของที่ต้องใช้ มีอยู่แล้วเป็นไฟล์หรือข้อความไหม</b></span><span class="a">ไม่มี → ต้องพัฒนา เพราะต้องสร้างข้อมูลขึ้นมาก่อน</span></li>
+    <li><span><b>ผลลัพธ์ต้องจำไว้ใช้รอบหน้า หรือกันซ้ำข้ามเดือนไหม</b></span><span class="a">ใช่ → ต้องพัฒนา เพราะต้องมีที่เก็บที่ล็อกได้</span></li>
+    <li><span><b>คนอื่นต้องเขียนข้อมูลเข้ามาพร้อมกันไหม</b></span><span class="a">ใช่ → ต้องพัฒนา เพราะต้องมีหน้าจอให้เขากรอก</span></li>
+  </ol>
+  <div class="ok">ตอบ <b>ไม่</b> ทั้ง 3 ข้อ = ทำได้เลยวันนี้ · และ "ต้องพัฒนา" ไม่ได้แปลว่ารอเป็นเดือน เกือบทุกเรื่องมีทางลัดที่ใช้ได้ตั้งแต่สัปดาห์นี้</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ทำได้เลย</div>
+  <h2>สิ่งที่เริ่มได้วันนี้ ด้วยไฟล์ที่มีอยู่แล้ว</h2>
+  <div class="grid g2">
+    <div class="card"><h3>ตรวจเงินเดือนก่อนอนุมัติ</h3><p>เทียบไฟล์ HR กับเดือนก่อนและข้อมูลพนักงาน จับรายการคงที่ที่เปลี่ยน คนเข้าออกที่ไม่ตรง วันทำงานที่คำนวณไม่ลงตัว</p></div>
+    <div class="card"><h3>ตรวจบิลก่อนโอน</h3><p>อ่านใบแจ้งหนี้และบิลชิปปิ้ง เทียบใบสั่งซื้อและต้นทุน ตอบครบ 6 ข้อที่คุณฟ้าต้องเช็คทุกครั้ง</p></div>
+    <div class="card"><h3>ตรวจค่าคอมตัวแทน</h3><p>ทุนตรงไหม ได้เงินจากลูกค้าแล้วหรือยัง เลขบิลนี้เคยเบิกไปแล้วหรือเปล่า</p></div>
+    <div class="card"><h3>ค่าใช้จ่ายและราคาขาย</h3><p>เทียบค่าใช้จ่าย 6 เดือน หาหมวดที่ปูดผิดปกติ คำนวณราคาขายขั้นต่ำต่อช่องทาง</p></div>
+    <div class="card"><h3>แปลงข้อความคิวเป็นตาราง</h3><p>อ่านข้อความลงคิวในกลุ่ม แยกเป็นตารางพร้อมแบ่งภาค ให้ฝ่ายจัดคิวใช้ต่อได้</p></div>
+    <div class="card"><h3>แผนคอนเทนต์ 30 วัน</h3><p>ปฏิทินรายวันพร้อมแคปชันและแฮชแท็ก ส่งแอดมินโพสต์ได้เลย</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ข้อสำคัญ</div>
+  <h2>AI ตรวจ ไม่ใช่ AI อนุมัติ</h2>
+  <div class="grid g3">
+    <div class="card top"><div class="k">สถานะที่ 1</div><h3>ตรงกับเอกสาร</h3><p>มีหลักฐานยืนยันว่าตรง</p></div>
+    <div class="card top" style="border-top-color:var(--stop)"><div class="k">สถานะที่ 2</div><h3>ต่างจากเอกสาร</h3><p>มีหลักฐานว่าไม่ตรง ต้องดู</p></div>
+    <div class="card top" style="border-top-color:var(--ink-lo)"><div class="k">สถานะที่ 3</div><h3>ไม่มีข้อมูลให้ตรวจ</h3><p>ยังไม่มีแหล่งอ้างอิง ห้ามสรุปว่าผ่าน</p></div>
+  </div>
+  <div class="note">สถานะที่ 3 คือหัวใจ — ใบสั่งซื้อที่ราคาเป็น 0.00 ไม่ได้แปลว่าราคาถูกต้อง ถ้าระบบตอบว่า "ผ่าน" ตรงนั้น มันก็คือความผิดพลาดแบบเดิมที่มีคอมพิวเตอร์รับรอง</div>
+  <p>ทุกการโอนเงินและทุกอีเมลที่ส่งออก คนเป็นคนกดเสมอ</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ทางลัด</div>
+  <h2>ก่อนถึงระบบใหญ่ มีสะพานที่ใช้ได้ตั้งแต่สัปดาห์นี้</h2>
+  <div class="tw"><table>
+    <thead><tr><th>เรื่อง</th><th>สะพาน</th><th>ได้อะไรทันที</th></tr></thead>
+    <tbody>
+      <tr><td class="w">จ่ายเงิน</td><td>ใช้ข้อมูลที่สำนักงานบัญชีคีย์ใน FlowAccount อยู่แล้ว เพิ่มแค่ใส่เลขใบแจ้งหนี้กับเลขใบสั่งซื้อในช่องอ้างอิง</td><td>ถามได้ว่าบิลใบนี้เคยจ่ายหรือยัง โดย<b>ไม่มีใครต้องคีย์เพิ่ม</b></td></tr>
+      <tr><td class="w">จัดซื้อ</td><td>เพิ่ม 6 คอลัมน์ในชีตสต๊อกเดิม และทะเบียนใบสั่งซื้อ 3 สถานะ</td><td>AI บอกได้ว่าตัวไหนต้องสั่งจริง ตัวไหนแค่รอของ</td></tr>
+      <tr><td class="w">คิวส่งของ</td><td>ข้อความลงคิวแบบมาตรฐาน 1 แบบ ใช้รหัสรุ่นจากทะเบียนสินค้า</td><td>ลดคีย์ผิดรุ่นผิดสี และสรุปคิวอัตโนมัติได้</td></tr>
+      <tr><td class="w">HR</td><td>กลุ่มส่งวันทำงาน ใช้รูปถ่ายใบบันทึกเหมือนเดิม</td><td>ไม่ต้องไล่ทักทีละคน และไม่ต้องเปลี่ยนวิธีทำงานของหัวหน้าแผนก</td></tr>
+      <tr><td class="w">ตัวแทน</td><td>ทะเบียนเลขบิลที่จ่ายค่าคอมไปแล้ว</td><td>จับการวางบิลซ้ำข้ามเดือนได้</td></tr>
+      <tr><td class="w">รถ 11 คัน</td><td>ชีตทะเบียนรถ + ปฏิทินกลางที่ธุรการดูแล</td><td>ไม่พลาดวันต่อภาษี ประกัน พรบ.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ต้องพัฒนา</div>
+  <h2>สะพานพาไปได้ไกล แต่มี 4 อย่างที่มันทำแทนไม่ได้</h2>
+  <ul>
+    <li><b>ล็อกไม่ให้จ่ายซ้ำจริง ๆ</b> — ชีตและช่องอ้างอิงยังพิมพ์ผิดได้ ลบได้ และไม่มีใครรู้ว่าใครแก้</li>
+    <li><b>กติกาที่บังคับตัวเองได้</b> — เช่น ยอดจ่ายรวมต่อใบสั่งซื้อ ห้ามเกินมูลค่าใบสั่งซื้อ</li>
+    <li><b>อนุมัติจากมือถือพร้อมผลตรวจ</b> — คนขออนุมัติ คนอนุมัติ และคนบันทึก แยกกันคนละคน</li>
+    <li><b>สถานะสินค้าระหว่างทาง</b> — ผลิตเสร็จ สั่งปล่อย ถึงท่า รับเข้าคลัง ยังไม่มีที่เก็บที่ทุกฝ่ายเห็นตรงกัน</li>
+  </ul>
+  <div class="ok">สิ่งที่ทำวันนี้ไม่ทิ้ง — โครงของทะเบียนและข้อมูลหลักที่วางไว้ กลายเป็นโครงของระบบตอนพัฒนาพอดี</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ภาพรวม 9 ระบบ</div>
+  <h2>เรื่องไหนหนักไปทางไหน</h2>
+  <div class="tw"><table>
+    <thead><tr><th>ส่วนงาน</th><th>AI กับไฟล์เดิม</th><th>ฐานข้อมูล</th><th>LINE</th><th>เรียกจาก AI อื่น</th></tr></thead>
+    <tbody>
+      <tr><td class="w">HR เงินเดือน</td><td><span class="lv">สูง</span></td><td><span class="lv">กลาง</span></td><td><span class="lv">สูง</span></td><td><span class="lv">กลาง</span></td></tr>
+      <tr><td class="w">จัดซื้อ สต๊อก</td><td><span class="lv">สูง</span></td><td><b class="lv">สูงมาก</b></td><td><span class="lv">สูง</span></td><td><span class="lv">สูง</span></td></tr>
+      <tr><td class="w">จ่ายเงิน</td><td><span class="lv">สูง</span></td><td><b class="lv">สูงมาก</b></td><td><span class="lv">สูง</span></td><td><span class="lv">สูง</span></td></tr>
+      <tr><td class="w">รายรับ ตัวแทน</td><td><span class="lv">สูง</span></td><td><span class="lv">กลาง</span></td><td><span class="lv">กลาง</span></td><td><span class="lv">กลาง</span></td></tr>
+      <tr><td class="w">รถ 11 คัน</td><td><span class="lv">กลาง</span></td><td><span class="lv">กลาง</span></td><td><span class="lv">สูง</span></td><td><span class="lv">ต่ำ</span></td></tr>
+      <tr><td class="w">ค่าใช้จ่าย ต้นทุน</td><td><span class="lv">สูง</span></td><td><span class="lv">กลาง</span></td><td><span class="lv">ต่ำ</span></td><td><span class="lv">กลาง</span></td></tr>
+      <tr><td class="w">คิวส่งของ</td><td><span class="lv">สูง</span></td><td><b class="lv">สูงมาก</b></td><td><b class="lv">สูงมาก</b></td><td><span class="lv">สูง</span></td></tr>
+      <tr><td class="w">การตลาด</td><td><b class="lv">สูงมาก</b></td><td><span class="lv">ไม่ต้อง</span></td><td><span class="lv">ไม่ต้อง</span></td><td><span class="lv">ไม่ต้อง</span></td></tr>
+      <tr><td class="w">แชทแอดมิน</td><td><span class="lv">สูง</span></td><td><span class="lv">สูง</span></td><td><span class="lv">สูง</span></td><td><span class="lv">กลาง</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ลำดับ</div>
+  <h2>ทำไมเริ่มที่จัดซื้อกับจ่ายเงิน</h2>
+  <div class="flow">
+    <div class="row">
+      <div class="b A"><b>เริ่มทันที</b>ตรวจเงินเดือน ตรวจบิล ค่าใช้จ่าย ค่าคอม คอนเทนต์ — ใช้ไฟล์ที่มีอยู่</div>
+      <div class="b B"><b>ลำดับ 1</b>จัดซื้อ + จ่ายเงิน — เงินรั่วชัดที่สุดและวัดเป็นบาทได้</div>
+      <div class="b C"><b>ลำดับ 2</b>คิวส่งของ — งานรายวัน คนเกี่ยวข้องมากที่สุด</div>
+    </div>
+    <div class="ar">▼</div>
+    <div class="row">
+      <div class="b B"><b>ลำดับ 3</b>HR · ตัวแทน · รถ — งานรายเดือน ปริมาณน้อยกว่า</div>
+      <div class="b D"><b>ลำดับ 4</b>แชท Messenger — ต้องขออนุมัติจาก Facebook ก่อน ใช้เวลาเป็นสัปดาห์ จึงทำท้ายแต่ยื่นขอตั้งแต่ต้น</div>
+    </div>
+  </div>
+  <p>ทุกลำดับวัดผลด้วยการใช้งานจริง ไม่ใช่ "สร้างเสร็จ" — และไม่เริ่มลำดับถัดไปจนกว่าลำดับก่อนจะผ่านเกณฑ์</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">วัดผล</div>
+  <h2>เกณฑ์ว่างานสำเร็จ ผูกกับเหตุการณ์จริง ไม่ใช่วันที่</h2>
+  <div class="grid g2">
+    <div class="card top"><h3>รอบเงินเดือนถัดไป</h3><p>คุณฟ้าตรวจไฟล์ HR เองจากมือถือหรือเครื่องอื่น ไม่ต้องกลับมาที่เครื่องเดิม</p></div>
+    <div class="card top"><h3>รอบจ่าย supplier ถัดไป</h3><p>ผ่านการตรวจ 6 ข้อก่อนโอน และไม่มีรายการจ่ายซ้ำในรอบนั้น</p></div>
+    <div class="card top"><h3>คิวส่งของ</h3><p>ฝ่ายจัดคิวเป็นคนบอกเองว่าเลิกจดสมุดได้แล้ว หลังจดขนานมา 2-4 สัปดาห์</p></div>
+    <div class="card top"><h3>คอนเทนต์</h3><p>ปฏิทินเดือนถัดไปถึงมือแอดมินก่อนขึ้นเดือนใหม่</p></div>
+  </div>
+  <div class="ok">วัดผลได้เมื่อได้รับข้อมูลที่ตกลงกันครบ ถ้าข้อมูลมาช้า กำหนดส่งมอบเลื่อนตามที่ช้า — ทั้งสองฝ่ายมีข้อผูกพันเท่ากัน</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">สิ่งที่ต้องขอ</div>
+  <h2>3 อย่างที่ต้องเริ่มขอวันนี้ เพราะใช้เวลารอ</h2>
+  <ol class="steps">
+    <li><span><b>สิทธิ์เชื่อมต่อ FlowAccount</b></span><span class="a">ขึ้นกับแพ็กเกจ ต้องเช็คว่าเปิดให้เชื่อมได้ไหม</span></li>
+    <li><span><b>บัญชี LINE ทางการของบริษัท</b></span><span class="a">ต้องเปิดให้บอทเข้ากลุ่มได้ และดูโควตาการส่งข้อความต่อเดือน</span></li>
+    <li><span><b>สิทธิ์เพจ Facebook</b></span><span class="a">การขออนุมัติใช้เวลาเป็นสัปดาห์ ยื่นช้า = เริ่มช้าตามไปด้วย</span></li>
+  </ol>
+  <p>และข้อมูลหลัก 3 ชุด: ทะเบียนสินค้า (รหัสรุ่น สี ขนาด จุดสั่งซื้อ รุ่นทดแทน) · เงื่อนไขซัพพลายเออร์ · ข้อมูลพนักงาน</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ความเสี่ยงที่ต้องพูดตรง ๆ</div>
+  <h2>ระบบไม่ได้แก้เรื่องคนไม่อัปเดตข้อมูล</h2>
+  <p>ถ้าทำระบบแล้วไม่มีใครกรอก ข้อมูลก็เพี้ยนเหมือนชีตเดิม วิธีแก้คือผูกสถานะกับสิ่งที่เกิดขึ้นอยู่แล้ว</p>
+  <ul>
+    <li>ใบสั่งซื้อออกจาก FlowAccount → ระบบดึงมาเอง</li>
+    <li>ใบแจ้งหนี้มาทางอีเมล → ระบบอ่านเอง</li>
+    <li>จะโอนเงินได้ ต้องผ่านการอนุมัติในระบบ</li>
+    <li>ของเข้าคลังต้องกดรับ ถึงจะขายในคิวได้</li>
+  </ul>
+  <div class="note">หลักคือ <b>ไม่อัปเดต แล้วงานเดินต่อไม่ได้</b> ไม่ใช่ขอความร่วมมือให้ช่วยกรอก</div>
+  <p>และงานส่วนใหญ่ต้องออกแบบให้สำนักงานบัญชีกับพนักงานทำได้เอง โดยคุณฟ้าเป็นคนอนุมัติ ไม่ใช่คนทำ</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">วันนี้</div>
+  <h2>สิ่งที่ได้กลับไปใช้ตั้งแต่วันนี้</h2>
+  <div class="grid g2">
+    <div class="card"><h3>ที่ทำงานใหม่บนคลาวด์</h3><p>ไฟล์และผู้ช่วยอยู่ที่เดียว เปิดจากคอมเครื่องไหนหรือมือถือก็ได้</p></div>
+    <div class="card"><h3>3 แพทเทิร์นคำสั่ง</h3><p>ตรวจเทียบตามกฎ · อ่านเอกสารแล้วเทียบ · สร้างแผนและตาราง ครอบคลุมงานเกือบทั้งหมด</p></div>
+    <div class="card"><h3>กฎใช้ AI ให้ปลอดภัย 5 ข้อ</h3><p>บันทึกไว้ในผู้ช่วยแล้ว ใช้กับทุกคำถามโดยไม่ต้องพิมพ์ซ้ำ</p></div>
+    <div class="card"><h3>แบบฟอร์มพร้อมใช้</h3><p>ทะเบียนสินค้า ซัพพลายเออร์ พนักงาน ทะเบียนใบสั่งซื้อ ทะเบียนบิลตัวแทน และข้อความลงคิวมาตรฐาน</p></div>
+  </div>
+  <div class="ok">ทั้งหมดนี้อยู่ในบัญชีของคุณฟ้าเอง ใช้ต่อได้เลยไม่ต้องรอใคร</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">ขั้นต่อไป</div>
+  <h2>ก่อนตัดสินใจเรื่องระบบ ควรรู้ตัวเลขก่อน</h2>
+  <p>ข้อเสนอถัดไปที่คุ้มที่สุดคือ <b>ตรวจย้อนหลัง 6-12 เดือน</b> ด้วยเครื่องมือที่ได้วันนี้ เพื่อหาว่าเงินรั่วไปเท่าไหร่จริง</p>
+  <div class="grid g4">
+    <div class="card"><h3>จ่ายซ้ำ</h3><p>บิลใบเดียวจ่ายสองครั้ง</p></div>
+    <div class="card"><h3>จ่ายเกิน</h3><p>ยอดไม่ตรงกับที่สั่ง</p></div>
+    <div class="card"><h3>มัดจำที่ไม่ถูกหัก</h3><p>จ่ายมัดจำแล้วแต่จ่ายเต็มอีกครั้ง</p></div>
+    <div class="card"><h3>ของเข้าไม่ครบ</h3><p>จ่ายไปแล้วแต่ของขาด</p></div>
+  </div>
+  <p>ได้ตัวเลขจริงแล้วค่อยตัดสินว่าจะลงทุนกับระบบเท่าไหร่ ไม่ต้องเดา</p>
+  <div class="note">ถ้าปริมาณงานไม่มากพอ เราจะบอกตรง ๆ ว่ายังไม่ต้องทำระบบ ใช้ทางลัดที่วางไว้ก็พอ</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">สรุป</div>
+  <h1>สิ่งที่เปลี่ยนจากวันนี้</h1>
+  <div class="grid g3">
+    <div class="card top"><div class="k">ก่อน</div><h3>ทำได้ที่เครื่องเดียว</h3><p>ไปทำงานที่อื่นแล้วทำต่อไม่ได้</p></div>
+    <div class="card top"><div class="k">หลัง</div><h3>เปิดจากที่ไหนก็ได้</h3><p>รวมถึงมือถือ</p></div>
+    <div class="card top"><div class="k">ต่อไป</div><h3>ทีมช่วยกันเดิน</h3><p>คุณฟ้าอนุมัติ ไม่ใช่ทำเองทุกขั้น</p></div>
+  </div>
+  <p style="margin-top:14px">คำถามและสิ่งที่ต้องส่งต่อ สรุปส่งเข้า LINE หลังจบการประชุม</p>
+</section>
+
+</div>
+<div class="nav">
+  <button type="button" id="prev" aria-label="สไลด์ก่อนหน้า">‹ ก่อน</button>
+  <div class="bar"><i id="fill"></i></div>
+  <span class="n" id="num">1 / 1</span>
+  <button type="button" id="next" aria-label="สไลด์ถัดไป">ถัดไป ›</button>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var i=0, stage=document.getElementById('stage');
+var prev=document.getElementById('prev'), next=document.getElementById('next');
+var num=document.getElementById('num'), fill=document.getElementById('fill');
+try{var h=parseInt((location.hash||'').replace('#s',''),10); if(h>=1&&h<=slides.length)i=h-1;}catch(e){}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+  num.textContent=(i+1)+' / '+slides.length;
+  fill.style.width=((i+1)/slides.length*100)+'%';
+  prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+  stage.scrollTop=0;
+  try{history.replaceState(null,'','#s'+(i+1));}catch(e){}
+}
+prev.addEventListener('click',function(){show(i-1);});
+next.addEventListener('click',function(){show(i+1);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+  else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+});
+var x0=null,y0=null;
+stage.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}},{passive:true});
+stage.addEventListener('touchend',function(e){
+  if(x0===null)return;
+  var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){show(dx<0?i+1:i-1);}
+  x0=null;y0=null;
+},{passive:true});
+show(i);
+})();
+</script>
